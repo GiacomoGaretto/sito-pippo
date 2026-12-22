@@ -5,20 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f5f2">
   <title>Filippo — Movimento, ascolto, autonomia</title>
+  <link rel="icon" type="image/svg+xml" href="../svgs/pitto%20positivo.svg">
+  <link rel="icon" type="image/svg+xml" href="../svgs/pittogramma%20negativo.svg" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="glass.css">
   <script src="glass.js" defer></script>
+  <link rel="stylesheet" href="navbar.css">
 </head>
 <body>
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
   <header class="float-nav" aria-label="Navigazione del sito">
     <div class="bar glass">
-      <a class="logo" href="#inizio" aria-label="Filippo fisioterapista, torna all’inizio">filippo<span>.</span></a>
+      <a class="logo brand-logo" href="#inizio" aria-label="Filippo fisioterapista, torna all’inizio"><img class="brand-full" src="../svgs/esteso%20positivo.svg" alt="" width="645" height="158"><img class="brand-symbol" src="../svgs/pitto%20positivo.svg" alt="" width="238" height="217"></a>
       <nav class="links" id="menu" aria-label="Navigazione principale">
-        <a href="#servizi">Servizi</a><a href="#approccio">Approccio</a><a href="#prima-visita">Prima visita</a>
+        <a href="#servizi"><span class="nav-label">Servizi</span></a><a href="#approccio"><span class="nav-label">Approccio</span></a><a href="#prima-visita"><span class="nav-label">Prima visita</span></a>
       </nav>
       <button class="mobile-menu" aria-label="Apri il menu" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
     </div>
-    <a class="cta glass" href="parliamone.html">Parliamone</a>
+    <a class="cta glass" href="parliamone.html">Contattami</a>
   </header>
   <main id="contenuto">
     <section class="hero" id="inizio" aria-labelledby="hero-title">
@@ -48,17 +51,17 @@
           <button role="tab" id="visit-tab-3" aria-controls="visit-panel-3" aria-selected="false" tabindex="-1"><span>04</span>Iniziamo</button>
         </div>
         <div class="visit-panels">
-          <article class="visit-panel" id="visit-panel-0" role="tabpanel" aria-labelledby="visit-tab-0" tabindex="0"><span class="visit-number" aria-hidden="true">01</span><div><h3>Cosa ti manca<br>di più?</h3><p>Partiamo da come stai e da ciò che il dolore ha cambiato nella tua giornata. Una corsa, le scale, un gesto che vuoi ritrovare.</p><p class="visit-question">Il punto di partenza è la tua esperienza.</p></div></article>
-          <article class="visit-panel" id="visit-panel-1" role="tabpanel" aria-labelledby="visit-tab-1" tabindex="0" hidden><span class="visit-number" aria-hidden="true">02</span><div><h3>Capire come<br>ti muovi.</h3><p>Osserviamo insieme movimenti e capacità, con una valutazione adatta alla tua situazione. Ogni prova ha uno scopo che condividiamo.</p><p class="visit-question">La valutazione dà contesto alle tue sensazioni.</p></div></article>
-          <article class="visit-panel" id="visit-panel-2" role="tabpanel" aria-labelledby="visit-tab-2" tabindex="0" hidden><span class="visit-number" aria-hidden="true">03</span><div><h3>Un obiettivo.<br>Scelto insieme.</h3><p>Mettiamo in relazione ciò che vuoi recuperare con la valutazione. Discutiamo le possibilità e decidiamo i primi passi, tenendo conto della tua vita.</p><p class="visit-question">Hai un ruolo attivo nelle decisioni.</p></div></article>
-          <article class="visit-panel" id="visit-panel-3" role="tabpanel" aria-labelledby="visit-tab-3" tabindex="0" hidden><span class="visit-number" aria-hidden="true">04</span><div><h3>Portare il percorso<br>nella tua giornata.</h3><p>Concordiamo le prime attività e come seguirne l’evoluzione. Il percorso si adatta alla tua risposta, con strumenti per costruire autonomia.</p><a class="contact-button" href="parliamone.html">Parliamone</a></div></article>
+          <article class="visit-panel" id="visit-panel-0" role="tabpanel" aria-labelledby="visit-tab-0" tabindex="0"><div><h3>Cosa ti manca<br>di più?</h3><p>Partiamo da come stai e da ciò che il dolore ha cambiato nella tua giornata. Una corsa, le scale, un gesto che vuoi ritrovare.</p><p class="visit-question">Il punto di partenza è la tua esperienza.</p></div></article>
+          <article class="visit-panel" id="visit-panel-1" role="tabpanel" aria-labelledby="visit-tab-1" tabindex="0" hidden><div><h3>Capire come<br>ti muovi.</h3><p>Osserviamo insieme movimenti e capacità, con una valutazione adatta alla tua situazione. Ogni prova ha uno scopo che condividiamo.</p><p class="visit-question">La valutazione dà contesto alle tue sensazioni.</p></div></article>
+          <article class="visit-panel" id="visit-panel-2" role="tabpanel" aria-labelledby="visit-tab-2" tabindex="0" hidden><div><h3>Un obiettivo.<br>Scelto insieme.</h3><p>Mettiamo in relazione ciò che vuoi recuperare con la valutazione. Discutiamo le possibilità e decidiamo i primi passi, tenendo conto della tua vita.</p><p class="visit-question">Hai un ruolo attivo nelle decisioni.</p></div></article>
+          <article class="visit-panel" id="visit-panel-3" role="tabpanel" aria-labelledby="visit-tab-3" tabindex="0" hidden><div><h3>Portare il percorso<br>nella tua giornata.</h3><p>Concordiamo le prime attività e come seguirne l’evoluzione. Il percorso si adatta alla tua risposta, con strumenti per costruire autonomia.</p><a class="contact-button" href="parliamone.html">Contattami</a></div></article>
         </div>
         <div class="visit-navigation"><button id="visit-prev" aria-label="Tappa precedente" disabled>←</button><p id="visit-status" role="status" aria-live="polite">1 di 4 · Ascoltiamo</p><button id="visit-next" aria-label="Tappa successiva">→</button></div>
       </div>
     </section>
     <section class="section intro-section" id="filippo"><h2>Il movimento,<br>anche nella mia vita.</h2><p class="profile">Sci, tennis, corsa e bici fanno parte della mia esperienza personale. Nel lavoro parto dall’ascolto di ciò che conta per te, per condividere un percorso orientato al recupero delle tue attività.</p></section>
   </main>
-  <footer class="site-footer"><span>filippo. / Fisioterapista</span><span>Prototipo · Immagini generate · Servizi segnaposto</span><a href="strade-creative.html">Espedienti creativi: le proposte</a></footer>
-  <dialog id="service-dialog" aria-labelledby="service-title"><button class="dialog-close" aria-label="Chiudi dettaglio servizio">×</button><h2 id="service-title"></h2><p id="service-description"></p><a class="contact-button" id="service-contact" href="parliamone.html">Parliamone</a></dialog>
+  <footer class="site-footer brand-footer"><a class="footer-logo" href="#inizio" aria-label="Filippo fisioterapista, torna all’inizio"><img src="../svgs/esteso%20negativo.svg" alt="" width="666" height="159" loading="lazy"></a><span>Prototipo · Immagini generate · Servizi segnaposto</span><a href="strade-creative.html">Espedienti creativi: le proposte</a></footer>
+  <dialog id="service-dialog" aria-labelledby="service-title"><button class="dialog-close" aria-label="Chiudi dettaglio servizio">×</button><h2 id="service-title"></h2><p id="service-description"></p><a class="contact-button" id="service-contact" href="parliamone.html">Contattami</a></dialog>
 </body>
 </html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Filippo Bongioanni · Fisioterapista</title>
+<link rel="icon" href="[[symbol]]">
+<!--[[license]]-->
+<style>
+[[base]]
+[[mapStyle]]
+[[css]]
+</style>
+</head>
+<body>
+<a class="skip" href="#inizio" data-en="Skip to content">Vai al contenuto</a>
+<header id="dock">
+ <div class="rail">
+  <a class="brand" href="#inizio" aria-label="Filippo Bongioanni"><img src="[[symbol]]" alt=""><span data-en="Physiotherapist">Fisioterapista</span></a>
+  <nav id="links">
+   <a href="#bike" data-en="My approach">Come lavoro</a>
+   <a href="#studio" data-en="Services">Servizi</a>
+   <button type="button" class="open-visit" data-en="First visit">Prima visita</button>
+  </nav>
+  <button type="button" id="lang" lang="en" aria-label="English">EN</button>
+  <a class="cta" href="#scrivi" data-en="Get in touch">Contattami</a>
+  <button type="button" id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i></i><i></i></button>
+ </div>
+</header>
+<main>
+<article>
+<section class="hero" id="inizio">
+ <div class="photo-frame"><img src="[[portrait]]" alt="Filippo Bongioanni" class="portrait" fetchpriority="high"></div>
+ <h1 class="name"><span>Filippo</span> <span>Bongioanni</span></h1>
+ <a href="#bike" class="prompt">
+  <span data-en="What do you miss most?">Cosa ti manca di più?</span>
+  <svg aria-hidden="true" viewBox="0 0 56 56"><path d="M28 12v31M14 29l14 14 14-14"/></svg>
+ </a>
+ <svg class="rally" viewBox="0 0 415 353" fill="none" aria-hidden="true">
+  <defs>
+   <pattern id="felt" width="4.3" height="4.3" patternUnits="userSpaceOnUse" patternTransform="rotate(22)"><circle cx="2" cy="2" r="1.25" fill="#191919"/></pattern>
+   <clipPath id="roundBall"><circle r="60"/></clipPath>
+  </defs>
+  <g stroke="#191919" stroke-width="3.3" stroke-linecap="round">
+   <path id="flight" pathLength="1" d="M1 289Q117-94 226 292Q272 155 344 131"/>
+   <path d="m205 297-18-6m25 23-19 6m46-11 20 9m-17-24 23-5" stroke-width="5"/>
+  </g>
+  <g transform="translate(331 124)">
+   <g class="tennis">
+    <circle r="60" fill="#ff8500"/>
+    <g clip-path="url(#roundBall)">
+     <path d="M-70-48Q-59 46 58 26L66 74H-70Z" fill="url(#felt)"/>
+     <path d="M-65 11C-27 4-6-38-25-68M17 69C-8 39 22-4 68-7" stroke="#f5f5f2" stroke-width="6"/>
+    </g>
+    <circle r="60" stroke="#191919" stroke-width="3.35"/>
+   </g>
+  </g>
+ </svg>
+</section>
+<section id="bike">
+[[bike]]
+</section>
+<section class="manifest">
+ <p data-en="You know what it feels like.">Tu sai cosa senti.</p>
+ <p data-en="I’ll explain what I see.">Io ti spiego cosa vedo.</p>
+ <p><span data-en="Together, we decide">Insieme scegliamo</span> <span data-en="where to start.">da dove partire.</span></p>
+</section>
+<section id="studio" aria-labelledby="heading">[[studio]]</section>
+<section id="scrivi" class="contact" aria-labelledby="contact-title">
+ <div class="reach">
+  <h2 id="contact-title" data-en="Get in touch.">Scrivimi.</h2>
+  <div class="request">
+   <p data-en="Questions or appointments in Italian or English.">Per informazioni o appuntamenti, in italiano o in inglese.</p>
+   <a id="quick" target="_blank" rel="noopener noreferrer"></a>
+   <span id="contact-intro" hidden></span>
+  </div>
+ </div>
+ <button id="map-toggle" type="button" aria-expanded="false" aria-controls="workspace"><span data-en="Want to show me where it hurts?">Vuoi indicarmi dove ti fa male?</span><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 14h24M14 2v24"/></svg></button>
+ [[form]]
+</section>
+</article>
+</main>
+<footer>
+ <a href="#inizio"><img src="[[logo]]" alt="Filippo Bongioanni"></a>
+ <span data-en="Design preview · Sample photos and services">Anteprima · Foto e prestazioni di esempio</span>
+ <a href="#inizio" class="up-link"><span data-en="Back to top">Torna su</span> ↑</a>
+</footer>
+<dialog id="firstVisit" aria-labelledby="visitTitle">[[visit]]</dialog>
+[[modal]]
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
+let en=new URLSearchParams(location.search).get('lang')==='en'
+const tr=(a,b)=>en?b:a
+[[maps]]
+[[copy]]
+[[show]]
+[[js]]
+</script>
+</body>
+</html>

@@ -18,8 +18,15 @@ La bozza 0.2 del design system è in `design-system/index.html`, con specifiche 
 ## Revisione: navbar, prima visita e contatto separato
 
 - Navbar espansa più stretta, massimo 780 px. Da collassata: logo e CTA hanno larghezza e altezza uguali (160 × 64 px desktop, 125 × 57 px mobile).
-- Le voci sfumano in 120 ms; dopo 150 ms inizia il restringimento di 640 ms. Il logo si sposta con la pillola fino al centro del suo contenitore.
+- Le voci sfumano in 120 ms; dopo 150 ms inizia il restringimento di 720 ms. Il logo si sposta con la pillola fino al centro del suo contenitore.
 - Link in fondo alla hero centrato, senza firma in basso a destra.
 - Testo della gallery allineato in alto con il titolo; sei servizi segnaposto per provare lo scorrimento. Plus SVG centrato, hover di colore senza rotazione.
 - Prima visita raccontata con quattro tappe navigabili; questa è la prima implementazione da valutare.
-- “Parliamone” apre `parliamone.html`, con macroaree del corpo e motivo della richiesta. Il modulo è rimosso dalla home e resta una demo senza invio.
+- “Contattami” apre `parliamone.html`, con macroaree del corpo e motivo della richiesta. Il modulo è rimosso dalla home e resta una demo senza invio.
+
+## Raffinamento navbar — 13 ottobre 2026
+
+- CTA rinominata “Contattami”, scelta confermata dal designer.
+- Richiesti collasso fluido, maggiore profondità nell’hover della CTA e riempimento arancione dei caratteri dei link da sinistra a destra, senza underline.
+- Proposta da valutare: collasso e riapertura in 720 ms con curva `cubic-bezier(.4,0,.2,1)`; CTA sollevata di 2 px, arancione più profondo e testo chiaro; fill dei link in 420 ms.
+- Guida e prototipo condividono gli effetti tramite `navbar.css`; la simulazione nella guida resta attiva anche su schermi piccoli.

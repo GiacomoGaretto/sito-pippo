@@ -1,0 +1,125 @@
+/* Shared navbar interactions: the guide and prototype use the same motion. */
+:root {
+  --nav-collapse-duration: var(--ds-motion-collapse, 720ms);
+  --nav-collapse-ease: var(--ds-ease-bubble, cubic-bezier(.4, 0, .2, 1));
+  --nav-collapse-delay: var(--ds-motion-collapse-delay, 150ms);
+  --nav-hover-fill: var(--ds-color-nav-cta-hover, #bf390d);
+  --nav-hover-text: var(--ds-color-nav-on-hover, #f5f5f2);
+  --nav-hover-duration: var(--ds-motion-nav-hover, 240ms);
+  --nav-fill-duration: var(--ds-motion-nav-fill, 420ms);
+}
+
+.float-nav,
+.demo-nav {
+  /* JS resolves the expanded width to pixels so both endpoints interpolate. */
+  width: var(--nav-expanded-width, 780px);
+  max-width: 100%;
+  transition: width var(--nav-collapse-duration) var(--nav-collapse-ease);
+}
+.float-nav:not(.nav-ready),
+.demo-nav:not(.nav-ready) { transition: none; }
+.float-nav.collapsed,
+.demo-nav.is-collapsed {
+  width: calc(var(--nav-pill-width, 160px) * 2 + var(--nav-gap, 10px));
+  transition-delay: var(--nav-collapse-delay);
+}
+.bar .logo,
+.demo-bar > .wordmark {
+  left: 24px;
+  transform: translateY(-50%);
+  transition: left var(--nav-collapse-duration) var(--nav-collapse-ease),
+    transform var(--nav-collapse-duration) var(--nav-collapse-ease);
+}
+.float-nav.collapsed .logo,
+.demo-nav.is-collapsed .wordmark {
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition-delay: var(--nav-collapse-delay);
+}
+.bar .brand-logo { transition-property: left, transform, width; }
+.links,
+.demo-links {
+  transition: opacity 180ms ease var(--nav-collapse-duration),
+    visibility 0s var(--nav-collapse-duration);
+}
+.float-nav.collapsed .links,
+.is-collapsed .demo-links {
+  transition: opacity 120ms ease, visibility 0s 120ms;
+}
+
+/* Only the letters fill; padding and focus outlines stay outside the mask. */
+.links a,
+.demo-links a {
+  border: 0;
+  text-decoration: none;
+}
+.nav-label {
+  color: var(--ink, var(--ds-color-ink, #191919));
+}
+:is(.links, .demo-links) a:is(:hover, :focus-visible) .nav-label {
+  color: var(--accent, var(--ds-color-accent, #ff5a1f));
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .nav-label {
+    color: transparent;
+    background: linear-gradient(90deg,
+      var(--accent, var(--ds-color-accent, #ff5a1f)) 50%,
+      var(--ink, var(--ds-color-ink, #191919)) 50%);
+    background-size: 200% 100%;
+    background-position: 100% 0;
+    background-clip: text;
+    -webkit-background-clip: text;
+    transition: background-position var(--nav-fill-duration) var(--nav-collapse-ease);
+  }
+  :is(.links, .demo-links) a:is(:hover, :focus-visible) .nav-label {
+    color: transparent;
+    background-position: 0 0;
+  }
+}
+
+.cta,
+.demo-cta {
+  white-space: nowrap;
+  box-shadow: 0 5px 18px #19191918, inset 0 1px 0 #ffffff70;
+  transition: background-color var(--nav-hover-duration) ease,
+    color var(--nav-hover-duration) ease,
+    box-shadow var(--nav-hover-duration) ease,
+    transform var(--nav-hover-duration) var(--nav-collapse-ease);
+}
+:is(.cta, .demo-cta):is(:hover, :focus-visible) {
+  background: var(--nav-hover-fill);
+  color: var(--nav-hover-text);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px #19191926, 0 3px 8px #bf390d20,
+    inset 0 1px 0 #ffffff65, inset 0 -2px 0 #19191920;
+}
+:is(.cta, .demo-cta):focus-visible {
+  outline: 3px solid #191919;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px #f5f5f2, 0 10px 24px #19191926,
+    inset 0 1px 0 #ffffff65;
+}
+:is(.cta, .demo-cta):active {
+  transform: translateY(0);
+  box-shadow: 0 3px 8px #19191926, inset 0 2px 3px #19191920;
+}
+@media (max-width: 700px) {
+  .demo-nav { --nav-pill-width: 125px; --nav-gap: 8px; }
+  .bar .logo,
+  .demo-bar > .wordmark { left: 17px; }
+  .float-nav.collapsed .logo,
+  .demo-nav.is-collapsed .wordmark { left: 50%; }
+  .links,
+  .float-nav.collapsed .links { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-nav, .demo-nav, .bar .logo, .demo-bar > .wordmark,
+  .links, .demo-links, .nav-label, .cta, .demo-cta {
+    transition: none !important;
+  }
+  :is(.cta, .demo-cta):is(:hover, :focus-visible, :active) { transform: none; }
+}
+@media (forced-colors: active) {
+  .nav-label { background: none; color: LinkText; }
+  :is(.links, .demo-links) a:is(:hover, :focus-visible) .nav-label { color: Highlight; }
+}

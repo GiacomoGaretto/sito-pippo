@@ -66,7 +66,7 @@ Non allungare il testo per riempire le card: mantenere ritmo, allineamento e spa
 
 ### Navbar
 
-La pillola principale contiene il logo a sinistra e le voci a destra; la CTA “Parliamone” è un elemento separato immediatamente a destra. Nessuna freccia nella CTA.
+La pillola principale contiene il logo a sinistra e le voci a destra; la CTA “Contattami” è un elemento separato immediatamente a destra. Nessuna freccia nella CTA.
 
 Vetro: fondo `rgba(249,249,248,.61)`, blur 22 px e saturazione 110%, bordo bianco al 75%, ombra morbida. Il fondo passa a Paper pieno se il blur non è supportato. L’arancione della CTA è al 94% nella navbar.
 
@@ -74,7 +74,9 @@ Nel prototipo desktop: larghezza fino a 780 px, altezza 64 px, distanza 10 px; i
 
 Scorrendo verso il basso oltre 120 px, dopo 18 px di movimento nella stessa direzione, la barra si raccoglie al centro. Scorrendo verso l’alto si riapre; vicino all’inizio della pagina resta espansa. Le voci nascoste non devono ricevere focus. Il focus nella navbar e il menu aperto devono restare utilizzabili; verificare il comportamento prima di cambiare le soglie.
 
-La guida mostra una simulazione a pulsante; il comportamento reale, compreso il menu mobile, si prova nel sito.
+La guida mostra una simulazione a pulsante, attiva anche su schermi piccoli; il comportamento reale, compreso il menu mobile, si prova nel sito. Le larghezze espanse sono risolte in pixel per interpolare il collasso e la riapertura con partenza e arresto morbidi.
+
+I tre link non hanno underline: i caratteri si riempiono di arancione da sinistra a destra in 420 ms, con lo stesso feedback al focus da tastiera. La CTA della navbar cambia da Energy con testo Ink a `#BF390D` con testo Paper in 240 ms; si solleva di 2 px con un’ombra più profonda e torna al piano durante la pressione. Con movimento ridotto cambia colore senza sollevamento. Questi effetti sono condivisi dalla guida, dalla home e dalla pagina contatti tramite `../navbar.css`.
 
 ### Azioni e selezioni
 
@@ -105,7 +107,7 @@ Il prototipo conserva le scelte solo in memoria: niente invio, persistenza o int
 
 ### Prima visita a step
 
-La home racconta la prima visita in quattro tappe: ascolto, valutazione, scelte condivise, prime attività. Tab numerati con `aria-selected`, un pannello visibile alla volta, precedente/successivo e navigazione con frecce, Home ed End. Nessun avanzamento automatico o blocco dello scroll. Il movimento ridotto elimina la transizione dei pannelli. Il pulsante dell’ultima tappa apre Parliamone.
+La home racconta la prima visita in quattro tappe: ascolto, valutazione, scelte condivise, prime attività. Tab numerati con `aria-selected`, un pannello visibile alla volta, precedente/successivo e navigazione con frecce, Home ed End. Nessun avanzamento automatico o blocco dello scroll. Il movimento ridotto elimina la transizione dei pannelli. Il pulsante dell’ultima tappa apre Contattami.
 
 ### FAQ e dialog
 
@@ -115,10 +117,12 @@ Le FAQ usano espansioni native, con titolo comprensibile e stato percepibile. Di
 
 | Evento | Durata | Curva |
 | --- | --- | --- |
-| Navbar che si raccoglie | 640 ms, dopo 150 ms per lasciare uscire le voci | `cubic-bezier(.22,.8,.25,1)` |
+| Navbar che si raccoglie | 720 ms, dopo 150 ms per lasciare uscire le voci | `cubic-bezier(.4,0,.2,1)` |
 | Uscita delle voci | 120 ms | ease |
-| Ingresso delle voci | 180 ms, dopo 640 ms | ease |
+| Ingresso delle voci | 180 ms, dopo 720 ms | ease |
 | Feedback dei controlli | 180 ms | ease |
+| Hover CTA navbar | 240 ms | ease |
+| Riempimento dei link navbar | 420 ms | `cubic-bezier(.4,0,.2,1)` |
 
 Rispettare `prefers-reduced-motion`: stato finale immediato, niente animazioni e scroll non animato. Evitare animazioni decorative ripetute o scroll obbligato. La gallery resta stabile.
 
@@ -133,6 +137,7 @@ I servizi sono segnaposto autorizzati per esplorare il layout; nessuna qualifica
 ## File e utilizzo
 
 - `index.html`, `guide.css`, `guide.js`: guida visuale e campioni interattivi.
+- `../navbar.css`: movimento e stati hover/focus della navbar condivisi con il prototipo.
 - `tokens.json`: sorgente dei valori, versione, stato e soglie responsive. Formato JSON semplice, non dichiarato compatibile con un importer specifico di Figma.
 - `tokens.css`: variabili con prefisso `--ds-`, senza reset o regole globali.
 - `README.md`: specifiche e confini della bozza.
@@ -150,5 +155,7 @@ La guida è nel percorso `esplorazioni/design-system/index.html`. Non richiede u
 ## Verifica prima del consolidamento
 
 Verifica della guida eseguita in Chromium a 1440, 1100, 768, 390 e 320 px: nessun overflow orizzontale della pagina o errore JavaScript. Provati collasso e riapertura del campione navbar, selezione da tastiera, azzeramento, FAQ, download JSON e movimento ridotto. Controllati collegamenti locali e corrispondenza dei valori fra token JSON e CSS. Anteprime salvate in `anteprima-desktop.png`, `anteprima-mobile.png` e `palette.png`.
+
+Raffinamento navbar, 13 ottobre 2026: verificata in Edge/Chromium la guida a 1440, 1100, 768, 390 e 320 px, e home/contatto a 1440, 768, 390 e 320 px. Misurate le larghezze intermedie di collasso e riapertura, il riempimento progressivo dei link e gli stati della CTA. Provati menu mobile, focus che mantiene la navbar aperta e movimento ridotto. Nessun overflow della pagina o errore JavaScript. Nel campione a 320 px lo spazio disponibile limita già la larghezza, perciò il collasso si percepisce nello spostamento del logo. Contrasto del testo Paper sulla CTA in hover: 5,05:1. Token CSS e JSON sincronizzati.
 
 Verificare su desktop e mobile: overflow, dimensioni e contrasto dei testi, testo ingrandito, ordine di lettura, focus, tastiera, riduzione del movimento, target touch e stati del flusso di contatto. Le prove della guida non costituiscono una certificazione di accessibilità del sito. Servono ancora verifica su dispositivi reali, tecnologie assistive e contenuti definitivi.

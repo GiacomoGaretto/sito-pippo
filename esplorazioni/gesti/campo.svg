@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 436">
+  <defs>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(22)">
+      <circle cx="2" cy="2" r="1.25" fill="#191919"/>
+    </pattern>
+    <clipPath id="ball"><circle r="111"/></clipPath>
+  </defs>
+  <rect width="600" height="436" fill="#e1dfd6"/>
+  <path fill="#191919" d="M0 0H600V72L0 316Z"/>
+  <path d="M-10 110 290-8M-10 254 620 0M472-15 263 216" stroke="#f5f5f2" stroke-width="7" fill="none"/>
+  <path fill="#191919" d="m0 341 600-244v339H0Z"/>
+  <path fill="#ff8500" d="M600 200 459 436H119Z"/>
+  <path fill="url(#dots)" d="M600 215 475 436H160Z"/>
+  <path fill="#f5f5f2" d="m600 108-199 328h-23l206-323Z"/>
+  <ellipse cx="227" cy="352" rx="145" ry="33" transform="rotate(-13 227 352)" fill="#ff8500"/>
+  <ellipse cx="236" cy="347" rx="143" ry="32" transform="rotate(-13 236 347)" fill="url(#dots)"/>
+  <g transform="translate(301 177) rotate(34)" clip-path="url(#ball)">
+    <circle r="111" fill="#ff8500"/>
+    <path d="M-104-120C-138-21 18 98 136-11V150H-142V-120Z" fill="url(#dots)"/>
+    <path d="M-42-111C-151 0 166-26 20 123M103 86C46 37 168-21 25-122M-93 99C-49 57-122 32-119 21" fill="none" stroke="#f5f5f2" stroke-width="10"/>
+  </g>
+</svg>

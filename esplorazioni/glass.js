@@ -4,6 +4,14 @@ if (new URLSearchParams(location.search).get('corners') === 'soft') document.doc
 const header = document.querySelector('.float-nav');
 const toggle = document.querySelector('.mobile-menu');
 const menu = document.getElementById('menu');
+function measureNav() {
+  const mobile = window.matchMedia('(max-width:700px)').matches;
+  const max = mobile ? 430 : window.innerWidth <= 1000 ? 740 : 780;
+  header.style.setProperty('--nav-expanded-width', Math.min(max, window.innerWidth - (mobile ? 32 : 48)) + 'px');
+}
+measureNav();
+header.getBoundingClientRect();
+header.classList.add('nav-ready');
 function closeMenu() {
   menu.classList.remove('open');
   toggle.setAttribute('aria-expanded', 'false');
@@ -44,7 +52,14 @@ function updateNavigation() {
 window.addEventListener('scroll', () => {
   if (!scheduled) { scheduled = true; requestAnimationFrame(updateNavigation); }
 }, { passive: true });
-window.addEventListener('resize', () => { closeMenu(); collapseNav(false); });
+let navViewportWidth = window.innerWidth;
+window.addEventListener('resize', () => {
+  if (window.innerWidth === navViewportWidth) return;
+  navViewportWidth = window.innerWidth;
+  measureNav();
+  closeMenu();
+  collapseNav(false);
+});
 
 // Illustrative placeholder catalogue, not a confirmed clinical offer.
 const serviceContent = {

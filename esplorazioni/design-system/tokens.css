@@ -44,12 +44,12 @@
   --ds-glass-filter: blur(22px) saturate(110%);
   --ds-glass-shadow: 0 5px 28px #00000010, inset 0 1px 0 #ffffffb0, inset 0 -1px 0 #ffffff30;
   --ds-motion-feedback: 180ms;
-  --ds-motion-collapse: 640ms;
+  --ds-motion-collapse: 720ms;
   --ds-motion-exit: 120ms;
   --ds-motion-enter: 180ms;
-  --ds-ease-bubble: cubic-bezier(.22, .8, .25, 1);
+  --ds-ease-bubble: cubic-bezier(.4, 0, .2, 1);
   --ds-motion-collapse-delay: 150ms;
-  --ds-motion-enter-delay: 640ms;
+  --ds-motion-enter-delay: 720ms;
   --ds-nav-max: 780px;
   --ds-nav-pill-width: 160px;
   --ds-nav-height: 64px;
@@ -57,4 +57,8 @@
   --ds-nav-pill-width-mobile: 125px;
   --ds-nav-height-mobile: 57px;
   --ds-nav-gap-mobile: 8px;
+  --ds-color-nav-cta-hover: #bf390d;
+  --ds-color-nav-on-hover: #f5f5f2;
+  --ds-motion-nav-hover: 240ms;
+  --ds-motion-nav-fill: 420ms;
 }

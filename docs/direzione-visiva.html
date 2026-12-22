@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · La stessa bici — Filippo Bongioanni</title>
+<style>
+@font-face{font-family:Opening;src:url(../esplorazioni/gesti/fonts/OpeningHoursSans-Regular.woff2)}
+@font-face{font-family:Prova;src:local("Arial Black"),url(../esplorazioni/assets/sans-bold.otf);font-weight:900}
+*{box-sizing:border-box}
+:root{--ink:#191919;--orange:#ff8500;--paper:#f5f5f2;--margin:3.3cqw;--ease:cubic-bezier(.22,.74,.19,1)}
+body{margin:0;background:#dfdfdb;color:var(--ink);font:18px/1.26 Opening,Arial,sans-serif}
+main,footer{margin:auto;max-width:1750px;container-type:inline-size}
+article{background:var(--paper);overflow:hidden}
+header,.lower,footer,.languages,.switch{display:flex;align-items:center}
+header{margin:0 var(--margin);padding:2cqw 0 1.65cqw;gap:3.4cqw;font-size:max(16px,1.35cqw);letter-spacing:-.03em}
+header img{width:max(138px,13.3cqw)}
+.languages{margin-left:auto;gap:.45em}
+button{color:inherit;cursor:pointer;background:transparent;font:inherit;border:0;padding:0;min-height:44px;letter-spacing:inherit}
+.languages button{min-width:36px}
+.languages button[aria-pressed=true]{box-shadow:inset 0 -3px var(--orange)}
+button:focus-visible,a:focus-visible{outline:3px solid;outline-offset:4px}
+@media(hover:hover){button:hover{color:#985000}}
+h1{font:900 12.4cqw/.98 Prova,Arial,sans-serif;letter-spacing:-.058em;margin:0 0 0 2.45cqw;white-space:nowrap;position:relative;overflow:clip;overflow-clip-margin:1.1cqw}
+h1 span{display:inline-block;transform-origin:left center}
+.scene{width:100%;display:block;position:relative;margin-top:1.2cqw;overflow:visible}
+#cycle{transform-origin:720px 284px;transition:transform .75s var(--ease)}
+#sky{transition:transform .9s var(--ease)}
+#city,#hills{transition:transform .7s var(--ease),opacity .45s}
+#hills{transform:translateY(60px);opacity:0}
+.up #hills{transform:none;opacity:1}
+.up #city{transform:translateY(75px);opacity:0}
+.up #cycle{transform:translateY(15px) rotate(-5deg)}
+.up #sky{transform:translate(-1070px,-14px)}
+.lower{padding:2.8cqw var(--margin) 3.2cqw;gap:2.5cqw;min-height:14cqw}
+.switch{gap:2.25cqw;margin-right:auto;font-size:max(19px,1.8cqw);letter-spacing:-.045em}
+.switch button{display:flex;align-items:center;gap:.55em;white-space:nowrap}
+.switch button:before{content:"";width:.69em;height:.69em;border:1.6px solid;border-radius:100%}
+.switch button[aria-pressed=true]:before{background:var(--orange);border-color:var(--ink);box-shadow:inset 0 0 0 .11em var(--paper)}
+.answer{display:flex;gap:1.8cqw;align-items:center;width:57%}
+.answer img{width:12.4cqw;height:8.6cqw;object-fit:cover;object-position:50% 21%;filter:grayscale(100%);clip-path:polygon(24% 0,100% 0,76% 100%,0 100%)}
+p{margin:0}
+#ask{font-size:clamp(21px,2.1cqw,38px);letter-spacing:-.04em;line-height:1.1;text-wrap:pretty;flex:1}
+footer{padding:24px 3.3%;font-size:15px;justify-content:space-between;gap:15px;flex-wrap:wrap}
+a{color:inherit;text-underline-offset:3px}
+@media(min-width:761px) and (min-aspect-ratio:5/3){
+.lower{padding-block:1.6cqw;min-height:0}
+.answer img{height:7.6cqw;object-position:50% 20%}
+.scene{margin-bottom:-6.5cqw;clip-path:inset(-1cqw 0 6.5cqw)}
+}
+@media(max-width:760px){
+:root{--margin:5cqw}
+header{padding:4cqw 0;flex-wrap:wrap;gap:0}
+header img{width:39cqw;max-width:192px}
+header span{width:100%;order:3;margin-top:3.4cqw}
+h1{font-size:22.3cqw;line-height:.89;margin:1.5cqw 0 0 3.8cqw}
+h1 span{display:block;width:max-content}
+.scene{margin:6cqw 0 0 -13%;width:126%}
+.lower{display:block;padding:0 var(--margin) 8cqw}
+.switch{gap:7cqw;font-size:max(18px,4.7cqw);padding:2.8cqw 0;border-bottom:1px solid #bbb}
+.switch button{flex:auto}
+.answer{gap:3.6cqw;width:100%;padding-top:6cqw}
+.answer img{width:21cqw;height:23cqw;clip-path:polygon(28% 0,100% 0,72% 100%,0 100%)}
+#ask{font-size:max(20px,5.6cqw)}
+footer{padding:22px 5%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<article>
+<header>
+<img src="../svgs/esteso%20positivo.svg" alt="Filippo Bongioanni">
+<span id="job">Fisioterapista</span>
+<div class="languages" role="group" aria-label="Lingua / Language">
+<button type="button" lang="it" aria-label="Italiano" aria-pressed="true">IT</button>
+<button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+</div>
+</header>
+<h1><span>Tornare</span> <span>in bici.</span></h1>
+<svg class="scene" viewBox="0 0 1440 455" xmlns="http://www.w3.org/2000/svg" fill="#191919" aria-hidden="true">
+<defs>
+<pattern id="tone" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(22)"><circle cx="2.5" cy="2.5" r="1.39"/></pattern>
+<pattern id="lite" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(22)"><circle cx="2.5" cy="2.5" r=".9"/></pattern>
+<pattern id="windows" width="27" height="27" patternUnits="userSpaceOnUse"><path d="M7 5h9v16H7z" fill="#f5f5f2"/></pattern>
+<pattern id="arcade" width="50" height="70" patternUnits="userSpaceOnUse" y="012"><path d="M6 70V24a19 19 0 0 1 38 0v46Z" fill="#f5f5f2"/><path d="M12 70V24a14 14 0 0 1 17-13Q19 16 19 26v44"/></pattern>
+<g id="tree"><path d="M-5 0v-92H5V0"/><ellipse cy="-83" ry="48" rx="25"/></g>
+<g id="lamp"><path d="M-3 0v-103L-11-132H11L3-103V0M-16-135l16-15 16 15"/><path d="M-7-128H7L1-107h-2Z" fill="#f5f5f2"/></g>
+<g id="wheel" fill="none">
+<circle r="208" stroke="#f5f5f2" stroke-width="35"/>
+<circle r="208" stroke="#191919" stroke-width="31"/>
+<circle r="213" stroke="#f5f5f2" stroke-width="2"/>
+<path stroke="#f5f5f2" stroke-width="5" d="M-196 56a204 204 0 0 1 -2-101M183-91a204 204 0 0 1 20 95"/>
+<g stroke="#191919" stroke-width="3"><path transform="rotate(0)" d="M0-200V200"/><path transform="rotate(15)" d="M0-200V200"/><path transform="rotate(30)" d="M0-200V200"/><path transform="rotate(45)" d="M0-200V200"/><path transform="rotate(60)" d="M0-200V200"/><path transform="rotate(75)" d="M0-200V200"/><path transform="rotate(90)" d="M0-200V200"/><path transform="rotate(105)" d="M0-200V200"/><path transform="rotate(120)" d="M0-200V200"/><path transform="rotate(135)" d="M0-200V200"/><path transform="rotate(150)" d="M0-200V200"/><path transform="rotate(165)" d="M0-200V200"/></g>
+<circle r="20" fill="#191919"/>
+</g>
+<clipPath id="frame"><path d="M0-85H1440V455H0Z"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+<circle id="sky" cx="1268" cy="127" r="96" fill="#ff8500"/>
+<g id="city">
+<path fill="url(#lite)" d="M0 198 96 138 172 215 301 119 429 217 659 111 773 193 894 127 1031 199 1164 151 1327 227 1440 134V450H0"/>
+<path d="M0 311V229H74V200L98 180H182L221 229V275H455V203H610V267H819V223H968V245H1132V190H1229V226H1440V418H0" fill="#f5f5f2"/>
+<path d="M0 311V229H74V200L98 180H182L221 229V275H455V203H610V267H819V223H968V245H1132V190H1229V226H1440V418H0" fill="url(#tone)"/>
+<!-- Mole Antonelliana -->
+<g transform="translate(228 16)">
+<path d="M-58 291v-91h-8v-7q42-19 53-73h-4v-6h6V94h-4l10-17L-1 8h2l4 69 10 17h-4v20h6v6h-4q11 54 53 73v7h-8v91Z"/>
+<circle cy="20" r="4"/>
+<path d="M-5 98H5v16H-5ZM-6 125q-13 47-42 65h21q16-21 21-65M-48 205H48v34h-96Z" fill="#f5f5f2"/>
+<path d="M-43 203v39m12 0v-39m12 0v39m12 0v-39m13 0v39m12 0v-39m12 0v39m12 0v-39" stroke="#191919" stroke-width="6"/>
+</g>
+<path d="M-10 164H75L113 212H-10M0 218H108v47H356v34h226v72H811V262H998V240H1249v35h169v-59h27V434H0"/>
+<path fill="url(#windows)" d="M0 218H108v47H287v66H0ZM1120 240H1249v35h169v-59h27V331H1120Z"/>
+<path d="M0 341H1440V422H0Z"/>
+<path d="M0 345H1440V422H0Z" fill="url(#arcade)"/>
+<path d="M0 341H1440M0 424H1440" stroke="#f5f5f2" stroke-width="4"/>
+<use href="#tree" x="1257" y="422"/><use href="#tree" x="1308" y="422"/><use href="#lamp" x="1380" y="422"/><use href="#lamp" x="125" y="422"/>
+<path d="M0 432H1440V460H0Z"/>
+<path d="M0 450H1440" stroke="#f5f5f2" stroke-width="4" stroke-dasharray="160 54"/>
+</g>
+<g id="hills">
+<path d="M0 195 140 248 310 160 374 211 481 178 613 286 763 175 819 191 924 100 1010 154 1062 126 1160 185 1289 119 1440 173V455H0Z" fill="url(#lite)"/>
+<path d="M0 238Q216 152 404 289T794 253 1136 225 1440 161V455H0Z" fill="#f5f5f2"/>
+<path d="M0 238Q216 152 404 289T794 253 1136 225 1440 161V455H0Z" fill="url(#tone)"/>
+<!-- Basilica di Superga -->
+<g transform="translate(1197 25)">
+<path d="M-80 148V101H-70V80H-73L-64 61-55 80H-58V101H-28V77H-33Q-29 40-7 37V22L0 8 7 22V37Q29 40 33 77H28V101H58V80H55L64 61 73 80H70V101H80V148Z"/>
+<path d="M-33 79H33M-78 105H78" stroke="#f5f5f2" stroke-width="3"/>
+<path d="M-20 96V84M-7 96V84M7 96V84M20 96V84" stroke="#f5f5f2" stroke-width="6"/>
+<path fill="#f5f5f2" d="M-34 119 0 100 34 119Z"/>
+<path d="M-26 148v-26m13 0v26m13 0v-26m13 0v26m13 0v-26" stroke="#f5f5f2" stroke-width="6"/>
+</g>
+<path d="M0 398Q220 308 458 377T931 275Q1207 62 1440 211V470H0"/>
+<path d="M1440 264Q1318 244 1177 307T835 431T585 468" fill="none" stroke="#f5f5f2" stroke-width="12"/>
+<path d="M1440 349Q1270 310 995 465" stroke="#f5f5f2" stroke-width="4" fill="none"/>
+</g>
+<g id="cycle" stroke-linejoin="round">
+<use href="#wheel" x="398" y="346"/><use href="#wheel" x="1042" y="346"/>
+<path d="M555 7 669 349M922 84 907 32 1021 25" stroke="#191919" stroke-width="24" fill="none"/>
+<path d="M479 0Q483-8 521-4T628 3Q650 4 646 16L603 21Q566 23 533 34T479 0"/>
+<path d="M398 346 584 92 669 349Z" stroke="#ff8500" stroke-width="16" fill="none"/>
+<path d="M584 91 923 72 947 146 669 349Z" stroke="#ff8500" stroke-width="32" fill="none"/>
+<path d="M669 349 943 137" stroke="#ff8500" stroke-width="48"/>
+<path d="M948 144Q983 276 1042 346" stroke="#ff8500" stroke-width="23" fill="none"/>
+<path d="M935 108l7 23m10 30 4 14" stroke="#191919" stroke-width="34"/>
+<path stroke="#191919" stroke-width="17" fill="none" d="M1010 25Q1066 33 1090 58C1147 86 1104 165 1017 158"/>
+<path stroke="#ff8500" stroke-width="23" fill="none" d="M1026 28Q1066 33 1090 58C1147 86 1104 165 1017 158"/>
+<path d="M1072 49Q1095 46 1096 19Q1121 13 1127 50Q1133 79 1146 130L1138 132 1103 71 1071 67"/>
+<path d="M1081 56Q978 209 882 86" stroke="#191919" stroke-width="4" fill="none"/>
+<path d="M398 316 669 277a72 72 0 0 1 0 144L398 376a30 30 0 0 1 0-60Z" fill="none" stroke="#191919" stroke-width="6"/>
+<circle cx="398" cy="346" r="31"/><circle cx="398" cy="346" r="9" fill="#f5f5f2"/>
+<circle cx="1042" cy="346" r="12"/><circle cx="1042" cy="346" r="5" fill="#f5f5f2"/>
+<circle cx="669" cy="349" r="72" stroke="#191919" stroke-width="7" stroke-dasharray="5 5"/>
+<circle cx="669" cy="349" r="56" fill="none" stroke="#f5f5f2" stroke-width="4"/>
+<path d="M669 349 737 249" stroke="#f5f5f2" stroke-width="22"/>
+<path d="M669 349 737 249M702 249H772" stroke="#191919" stroke-width="14"/>
+<circle cx="669" cy="349" r="9" fill="#f5f5f2"/>
+<image href="../svgs/pitto%20positivo.svg" x="786" y="221" width="31" height="28" style="filter:brightness(.1) grayscale(1)" transform="rotate(-38 801 235)"/>
+</g>
+</g>
+</svg>
+<div class="lower">
+<div class="switch" role="group" aria-label="Destinazione">
+<button type="button" aria-pressed="true">A lezione</button>
+<button type="button" aria-pressed="false">A Superga</button>
+</div>
+<div class="answer">
+<img src="../esplorazioni/gesti/filippo.webp" alt="Filippo">
+<p id="ask" aria-live="polite" aria-atomic="true">«Ti dà più fastidio pedalare o ripartire a ogni semaforo?»</p>
+</div>
+</div>
+</article>
+</main>
+<footer><span id="note">Studio visivo 02 &nbsp; / &nbsp; Una bici, due mete &nbsp; · &nbsp; Dialogo di esempio</span><a href="piano-ux-identita.md" lang="it">Piano di lavoro ↗</a></footer>
+<script>
+const texts = {
+ it: {
+   job:'Fisioterapista',title:['Tornare','in bici.'],destination:'Destinazione',labels:['A lezione','A Superga'],
+   ask:['«Ti dà più fastidio pedalare o ripartire a ogni semaforo?»','«Come va in pianura? E cosa cambia quando inizia la salita?»'],
+   note:'Studio 02 · Una bici, due mete · Esempi di dialogo'
+ },
+ en: {
+   job:'Physiotherapist',title:['Back on','the bike.'],destination:'Destination',labels:['To class','Up to Superga'],
+   ask:['“What bothers you more, pedalling or starting again at the lights?”','“How does it feel on the flat? What changes when you start climbing?”'],
+   note:'Study 02 · One bike, two destinations · Sample dialogue'
+ }
+}
+const get=s=>document.querySelector(s), languages=document.querySelectorAll('.languages button'), routes=document.querySelectorAll('.switch button'), words=document.querySelectorAll('h1 span')
+let lang='it',route=0
+function fit(){
+ const width=get('article').offsetWidth
+ const small=matchMedia('(max-width:760px)').matches
+ const factor=1+(width*.937-words[1].offsetLeft-words[1].offsetWidth)/(words[0].offsetWidth+words[1].offsetWidth)
+ words.forEach((word,index)=>{
+   word.style.transform='scaleX('+(small?width*(index ? .79 : .897)/word.offsetWidth:factor)+')'
+ })
+ if(!small){
+   words[1].style.translate=(words[0].offsetWidth*(factor-1))+'px 0'
+ }else words[1].style.translate='none'
+}
+function render(){
+ const t=texts[lang]
+ document.documentElement.lang=lang
+ get('#job').textContent=t.job
+ words.forEach((word,i)=>word.textContent=t.title[i])
+ languages.forEach(b=>b.setAttribute('aria-pressed',String(b.lang===lang)))
+ routes.forEach((b,i)=>{b.textContent=t.labels[i];b.setAttribute('aria-pressed',String(i===route))})
+ get('.switch').setAttribute('aria-label',t.destination)
+ get('article').classList.toggle('up',!!route)
+ get('#ask').textContent=t.ask[route]
+ get('#note').textContent=t.note
+ fit()
+}
+languages.forEach(b=>b.addEventListener('click',()=>{lang=b.lang;render()}))
+routes.forEach((b,i)=>b.addEventListener('click',()=>{route=i;render()}))
+render()
+document.fonts.ready.then(fit)
+new ResizeObserver(fit).observe(get('article'))
+</script>
+</body>
+</html>

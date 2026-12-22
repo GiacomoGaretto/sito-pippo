@@ -1,20 +1,23 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f5f2"><title>Parliamone — Filippo</title><link rel="stylesheet" href="glass.css"><link rel="stylesheet" href="body-map.css"><script src="glass.js" defer></script><script src="body-map.js" defer></script></head>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f5f2"><title>Contattami — Filippo</title><link rel="stylesheet" href="glass.css"><link rel="stylesheet" href="body-map.css"><script src="glass.js" defer></script><script src="body-map.js" defer></script><link rel="stylesheet" href="navbar.css">
+<link rel="icon" type="image/svg+xml" href="../svgs/pitto%20positivo.svg">
+<link rel="icon" type="image/svg+xml" href="../svgs/pittogramma%20negativo.svg" media="(prefers-color-scheme: dark)">
+</head>
 <body class="contact-page">
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
   <header class="float-nav" aria-label="Navigazione del sito">
     <div class="bar glass">
-      <a class="logo" href="glass.html" aria-label="Filippo fisioterapista, torna all’inizio">filippo<span>.</span></a>
+      <a class="logo brand-logo" href="glass.html" aria-label="Filippo fisioterapista, torna all’inizio"><img class="brand-full" src="../svgs/esteso%20positivo.svg" alt="" width="645" height="158"><img class="brand-symbol" src="../svgs/pitto%20positivo.svg" alt="" width="238" height="217"></a>
       <nav class="links" id="menu" aria-label="Navigazione principale">
-        <a href="glass.html#servizi">Servizi</a><a href="glass.html#approccio">Approccio</a><a href="glass.html#prima-visita">Prima visita</a>
+        <a href="glass.html#servizi"><span class="nav-label">Servizi</span></a><a href="glass.html#approccio"><span class="nav-label">Approccio</span></a><a href="glass.html#prima-visita"><span class="nav-label">Prima visita</span></a>
       </nav>
       <button class="mobile-menu" aria-label="Apri il menu" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
     </div>
-    <a class="cta glass" href="parliamone.html" aria-current="page">Parliamone</a>
+    <a class="cta glass" href="parliamone.html" aria-current="page">Contattami</a>
   </header>
   <main id="contenuto">
     <section class="body-contact" id="contatto" aria-labelledby="contact-title">
-      <div class="contact-heading"><h1 id="contact-title">Parliamone<span class="accent">.</span></h1><p>Per informazioni o un preventivo, raccontami cosa ti porta qui.</p></div>
+      <div class="contact-heading"><h1 id="contact-title">Contattami<span class="accent">.</span></h1><p>Per informazioni o un preventivo, raccontami cosa ti porta qui.</p></div>
       <div class="body-workspace">
         <div class="body-canvas">
           <div class="body-view-switch" role="group" aria-label="Vista del corpo"><button type="button" data-view="front" aria-pressed="true">Fronte</button><button type="button" data-view="back" aria-pressed="false">Retro</button></div>
@@ -33,6 +36,6 @@
       </div>
     </section>
   </main>
-<footer class="site-footer"><a href="glass.html">Torna alla home</a><span>Prototipo · Nessuna richiesta viene inviata</span></footer>
+<footer class="site-footer brand-footer"><a class="footer-logo" href="glass.html" aria-label="Filippo fisioterapista, torna alla home"><img src="../svgs/esteso%20negativo.svg" alt="" width="666" height="159" loading="lazy"></a><a href="glass.html">Torna alla home</a><span>Prototipo · Nessuna richiesta viene inviata</span></footer>
   <dialog id="request-dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="Chiudi riepilogo">×</button><h2 id="dialog-title">La tua richiesta.</h2><div class="request-summary"><h3>Le zone indicate</h3><ul id="request-regions"></ul><p id="request-no-regions" hidden>Preferisco parlarne direttamente con Filippo.</p><h3>Il motivo del contatto</h3><p id="request-activity"></p></div><p class="prototype-note">Anteprima del contatto: questa richiesta non viene inviata.</p><button id="close-dialog">Torna a modificare</button></dialog>
 </body></html>

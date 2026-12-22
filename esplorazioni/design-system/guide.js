@@ -11,23 +11,32 @@ document.querySelector('#sample-reset').addEventListener('click', () => {
   document.querySelector('#action-feedback').textContent = 'Selezione e campo di esempio azzerati.';
 });
 document.querySelector('#sample-action').addEventListener('click', () => {
-  document.querySelector('#action-feedback').textContent = 'Nel sito “Parliamone” apre la pagina dedicata al contatto. Qui puoi provare gli stati dei controlli.';
+  document.querySelector('#action-feedback').textContent = 'Nel sito “Contattami” apre la pagina dedicata al contatto. Qui puoi provare gli stati dei controlli.';
 });
 const nav = document.querySelector('#demo-nav');
 const toggle = document.querySelector('#toggle-nav');
 const links = document.querySelector('#demo-links');
 const compact = matchMedia('(max-width:1000px)');
+const stage = document.querySelector('.nav-stage');
+function measureNav() {
+  const style = getComputedStyle(stage);
+  const available = stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  nav.style.setProperty('--nav-expanded-width', Math.min(780, available) + 'px');
+}
 function renderNav(collapsed) {
   nav.classList.toggle('is-collapsed', collapsed);
   links.inert = collapsed || compact.matches;
   toggle.setAttribute('aria-expanded', String(!collapsed));
   toggle.textContent = collapsed ? 'Simula scroll verso l’alto' : 'Simula scroll verso il basso';
-  document.querySelector('#motion-status').textContent = compact.matches ? 'Campione compatto: prova lo scroll nel sito completo.' : collapsed ? 'Navbar collassata' : 'Navbar espansa';
-  toggle.disabled = compact.matches;
+  document.querySelector('#motion-status').textContent = collapsed ? 'Navbar collassata' : 'Navbar espansa';
 }
 toggle.addEventListener('click', () => renderNav(!nav.classList.contains('is-collapsed')));
-compact.addEventListener('change', () => renderNav(compact.matches));
-renderNav(compact.matches);
+compact.addEventListener('change', () => renderNav(nav.classList.contains('is-collapsed')));
+measureNav();
+nav.getBoundingClientRect();
+nav.classList.add('nav-ready');
+new ResizeObserver(measureNav).observe(stage);
+renderNav(false);
 function luminance(hex) {
   const c = hex.match(/.{2}/g).map(v => parseInt(v,16)/255).map(v => v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4);
   return c[0]*.2126+c[1]*.7152+c[2]*.0722;
