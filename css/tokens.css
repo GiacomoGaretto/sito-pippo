@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Filippo Bongioanni — Design System Tokens (v2 Clean Redesign)
+   Direzione: Fiducia medicale + Precisione svizzera/editoriale
+   ========================================================================== */
+
+:root {
+  /* Palette — armonizzata con il logo F (#FF8500) e la polo navy di Filippo */
+  --bg-canvas: #f6f6f3;
+  --bg-surface: #ffffff;
+  --bg-subtle: #ecece7;
+  --bg-navy: #121e2b;
+  --bg-navy-elevated: #1a2a3b;
+
+  --ink-primary: #121e2b;
+  --ink-secondary: #465463;
+  --ink-muted: #6c7a89;
+  --ink-on-dark: #f6f6f3;
+  --ink-on-dark-muted: #a6b4c2;
+
+  --accent: #ff8500;
+  --accent-hover: #e67600;
+  --accent-text: #c45f00; /* WCAG AA compliant su fondi chiari */
+  --accent-soft: #fff2e3;
+  --accent-border: rgba(255, 133, 0, 0.28);
+
+  --line-subtle: rgba(18, 30, 43, 0.08);
+  --line-strong: rgba(18, 30, 43, 0.16);
+  --line-dark: rgba(246, 246, 243, 0.12);
+  --grid-line: rgba(18, 30, 43, 0.048);
+
+  /* Geometria ispirata al logo F (3 barre inclinate a ~22°) */
+  --logo-angle: -22deg;
+  --logo-angle-pos: 22deg;
+
+  /* Tipografia — zero distorsioni scaleX, proporzioni pulite */
+  --font-display: 'Plus Jakarta Sans', 'Opening Hours Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Opening Hours Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Scala tipografica fluida */
+  --text-hero: clamp(2.45rem, 4.6vw, 4.35rem);
+  --text-h2: clamp(1.9rem, 3.1vw, 3rem);
+  --text-h3: clamp(1.25rem, 1.6vw, 1.55rem);
+  --text-lead: clamp(1.0625rem, 1.25vw, 1.25rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+
+  /* Layout & Swiss Grid */
+  --container-max: 1320px;
+  --gutter: clamp(1.25rem, 3.5vw, 3rem);
+  --section-py: clamp(4.5rem, 8vw, 7.5rem);
+
+  /* Raggi — moderni, calibrati, non "bubble" */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Superfici & Glass Navbar */
+  --nav-glass: rgba(255, 255, 255, 0.82);
+  --nav-border: rgba(18, 30, 43, 0.09);
+  --nav-shadow: 0 8px 32px rgba(18, 30, 43, 0.07), 0 1px 2px rgba(18, 30, 43, 0.04);
+  --card-shadow: 0 1px 2px rgba(18, 30, 43, 0.04), 0 12px 32px rgba(18, 30, 43, 0.045);
+  --card-shadow-hover: 0 4px 12px rgba(18, 30, 43, 0.06), 0 20px 44px rgba(18, 30, 43, 0.09);
+
+  /* Motion — fluido, fisico, calibrato (mantiene il carattere della navbar) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-nav: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur-med: 340ms;
+  --dur-nav: 640ms;
+}

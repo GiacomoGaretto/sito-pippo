@@ -2,6 +2,12 @@
 
 Materiale di progettazione per il sito di un giovane fisioterapista: insight dell’intervista, esplorazioni visive, prototipo navigabile e design system in bozza.
 
+## Redesign del 20 dicembre 2026
+
+**[Homepage attuale (Redesign)](index.html)** · **[Esplorazione stili illustrativi](esplorazione-illustrazioni/index.html)** · [Prompt illustrazioni](esplorazione-illustrazioni/PROMPT-NANO-BANANA.md)
+
+La versione principale del sito si trova nella radice del repository (`index.html`, `css/`, `js/`, `assets/`), pronta per la pubblicazione statica (es. GitHub Pages). Le versioni e gli studi precedenti restano conservati come archivio in `esplorazioni/` e `docs/`.
+
 ## Revisione del 13 dicembre 2026
 
 **[Step 05 · Homepage da mostrare a Filippo](esplorazioni/home/index.html)** · [Desktop](docs/home-05.png) · [Telefono](docs/home-05-mobile.png)
@@ -38,7 +44,7 @@ Non sono necessarie installazioni o una build. Dalla radice del repository:
 python3 -m http.server 8768 --bind 127.0.0.1
 ```
 
-Nel browser aprire il percorso `/esplorazioni/glass.html` sul server locale; la guida è in `/esplorazioni/design-system/index.html`.
+Nel browser aprire `/` sul server locale per la homepage del redesign (oppure `/esplorazione-illustrazioni/` per gli studi illustrativi; la guida del design system precedente è in `/esplorazioni/design-system/index.html`).
 
 ## Stato della precedente versione Glass
 

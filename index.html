@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filippo Bongioanni · Fisioterapista</title>
+  <meta name="description" content="Filippo Bongioanni, fisioterapista. Percorsi costruiti insieme attraverso ascolto, movimento e strumenti concreti per recuperare autonomia e attività quotidiane o sportive.">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/pitto%20positivo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenuto" data-i18n="skip">Vai al contenuto</a>
+
+  <!-- Architectural 12-column background grid -->
+  <div class="bg-grid" aria-hidden="true">
+    <div class="bg-grid__inner">
+      <div class="bg-grid__col"></div><div class="bg-grid__col"></div><div class="bg-grid__col"></div><div class="bg-grid__col"></div>
+      <div class="bg-grid__col"></div><div class="bg-grid__col"></div><div class="bg-grid__col"></div><div class="bg-grid__col"></div>
+      <div class="bg-grid__col"></div><div class="bg-grid__col"></div><div class="bg-grid__col"></div><div class="bg-grid__col"></div>
+    </div>
+  </div>
+
+  <!-- Floating Morphing Navbar -->
+  <div class="nav-wrap" id="nav-wrap">
+    <header class="float-nav" id="float-nav">
+      <a class="nav-brand" href="#inizio" aria-label="Filippo Bongioanni — Home">
+        <img class="nav-brand__full" src="assets/brand/esteso%20positivo.svg" alt="Filippo Bongioanni" width="132" height="32">
+        <img class="nav-brand__mark" src="assets/brand/pitto%20positivo.svg" alt="" width="28" height="25" aria-hidden="true">
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navigazione principale">
+        <a href="#approccio"><span class="nav-label" data-i18n="nav.approach">Approccio</span></a>
+        <a href="#ambiti"><span class="nav-label" data-i18n="nav.services">Ambiti</span></a>
+        <a href="#prima-visita"><span class="nav-label" data-i18n="nav.visit">Prima visita</span></a>
+        <a href="#chi-sono"><span class="nav-label" data-i18n="nav.about">Chi sono</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" id="lang-switch" role="group" aria-label="Lingua" data-lang="it">
+          <span class="lang-switch__thumb" aria-hidden="true"></span>
+          <button type="button" class="lang-switch__btn" data-set-lang="it" aria-pressed="true">IT</button>
+          <button type="button" class="lang-switch__btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="nav-cta" href="#contatto">
+          <span data-i18n="nav.cta">Contattami</span>
+        </a>
+        <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Apri menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Menu mobile">
+    <a href="#approccio"><span data-i18n="nav.approach">Approccio</span><span aria-hidden="true">→</span></a>
+    <a href="#ambiti"><span data-i18n="nav.services">Ambiti</span><span aria-hidden="true">→</span></a>
+    <a href="#prima-visita"><span data-i18n="nav.visit">Prima visita</span><span aria-hidden="true">→</span></a>
+    <a href="#chi-sono"><span data-i18n="nav.about">Chi sono</span><span aria-hidden="true">→</span></a>
+    <a href="#contatto"><span data-i18n="nav.cta">Contattami</span><span aria-hidden="true">→</span></a>
+  </nav>
+
+  <main id="contenuto">
+    <!-- ====================================================================
+         01 · HERO — Ampio respiro, presenza fotografica piena, copia essenziale
+         ==================================================================== -->
+    <section class="hero" id="inizio">
+      <div class="hero__photo-bleed">
+        <img class="hero__portrait" src="assets/photos/filippo.webp" alt="Filippo Bongioanni, fisioterapista" width="1320" height="1980" fetchpriority="high">
+      </div>
+
+      <div class="container hero__container">
+        <div class="hero__copy">
+          <h1 class="hero__title" data-i18n="hero.title">
+            Riparti dalle attività che contano per te.
+          </h1>
+          <p class="hero__subtitle" data-i18n="hero.subtitle">
+            Sono Filippo Bongioanni, fisioterapista. Partiamo dalla tua esperienza e da ciò che oggi ti limita: definiamo insieme un percorso attraverso il movimento, con strumenti chiari per ritrovare autonomia.
+          </p>
+        </div>
+      </div>
+
+      <a class="hero__scroll" id="hero-scroll" href="#approccio" aria-label="Scorri verso il basso">
+        <svg class="hero__scroll-arrow" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6.5 11.5 14 19l7.5-7.5"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- ====================================================================
+         02 · APPROCCIO — Stesso corpo, obiettivi diversi (Illustrazioni Nano Banana)
+         ==================================================================== -->
+    <section class="approach section-rule" id="approccio" aria-labelledby="approach-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__main">
+            <span class="eyebrow"><span class="slant-mark" aria-hidden="true"></span><span data-i18n="approach.eyebrow">01 · Come lavoro</span></span>
+            <h2 class="section-title" id="approach-heading" data-i18n="approach.heading">Non solo il sintomo, ma la tua vita intorno.</h2>
+          </div>
+          <div class="section-header__aside">
+            <p class="section-lead" data-i18n="approach.lead">
+              Lo stesso dolore ha un peso diverso per ogni persona. Cambia ciò che vuoi recuperare — e cambia il modo in cui costruiamo il percorso.
+            </p>
+          </div>
+        </div>
+
+        <div class="approach-panel reveal">
+          <div class="approach-tabs" role="tablist" aria-label="Esempi di approccio">
+            <button type="button" class="approach-tab" role="tab" aria-selected="true" data-approach="0">
+              <span class="approach-tab__num">01 / DAILY</span>
+              <span class="approach-tab__title" data-i18n="approach.tab0">Vita quotidiana</span>
+            </button>
+            <button type="button" class="approach-tab" role="tab" aria-selected="false" data-approach="1">
+              <span class="approach-tab__num">02 / SPORT</span>
+              <span class="approach-tab__title" data-i18n="approach.tab1">Ritorno allo sport</span>
+            </button>
+            <button type="button" class="approach-tab" role="tab" aria-selected="false" data-approach="2">
+              <span class="approach-tab__num">03 / METRICS</span>
+              <span class="approach-tab__title" data-i18n="approach.tab2">Valutazione &amp; progressi</span>
+            </button>
+          </div>
+
+          <div class="approach-stage">
+            <div class="approach-visual">
+              <img class="approach-visual__img" id="approach-img" src="assets/illustrations/movimento-quotidiano.jpg" alt="Illustrazione editoriale di movimento quotidiano sulle scale" width="800" height="600">
+            </div>
+            <div class="approach-content" id="approach-content">
+              <span class="approach-content__tag" id="approach-tag">Gesto quotidiano · Autonomia</span>
+              <h3 class="approach-content__title" id="approach-title">Tornare a muoverti con fiducia, ogni giorno.</h3>
+              <p class="approach-content__desc" id="approach-desc">
+                Salire le scale di casa, portare la spesa o passare una giornata senza pensare costantemente al dolore. Partiamo dall'impatto reale sulla tua routine per adattare i carichi e restituirti sicurezza.
+              </p>
+              <blockquote class="approach-quote">
+                <span class="approach-quote__label" id="approach-q-label">La domanda da cui partiamo</span>
+                <p class="approach-quote__text" id="approach-quote">«Qual è quel gesto normale a cui stai rinunciando — e da cosa ci accorgeremo insieme che sta andando meglio?»</p>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         03 · AMBITI — 4 Card con Icone su misura Nano Banana
+         ==================================================================== -->
+    <section class="services section-rule" id="ambiti" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__main">
+            <span class="eyebrow"><span class="slant-mark" aria-hidden="true"></span><span data-i18n="services.eyebrow">02 · Ambiti di intervento</span></span>
+            <h2 class="section-title" id="services-heading" data-i18n="services.heading">Di cosa mi occupo in studio.</h2>
+          </div>
+          <div class="section-header__aside">
+            <p class="section-lead" data-i18n="services.lead">
+              Quattro aree principali, sempre personalizzate sulla tua storia clinica e sugli obiettivi che definiamo insieme.
+            </p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-card__top">
+              <div class="service-card__icon-box">
+                <img class="service-card__icon" src="assets/icons/icon-dolore-movimento.jpg" alt="" width="64" height="64">
+              </div>
+              <span class="service-card__index">01</span>
+            </div>
+            <h3 class="service-card__title" data-i18n="services.s1Title">Dolore e movimento</h3>
+            <p class="service-card__desc" data-i18n="services.s1Desc">
+              Valutiamo insieme l'intensità del dolore e come incide sulle tue attività. Impariamo a modulare i movimenti in modo graduale, costruendo strumenti pratici che restano tuoi anche dopo le sedute.
+            </p>
+            <div class="service-card__example">
+              <strong data-i18n="services.exLabel">Esempio</strong>
+              <span data-i18n="services.s1Ex">Mal di schiena, fastidi alla spalla o rigidità che limitano la giornata.</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-card__top">
+              <div class="service-card__icon-box">
+                <img class="service-card__icon" src="assets/icons/icon-ritorno-sport.jpg" alt="" width="64" height="64">
+              </div>
+              <span class="service-card__index">02</span>
+            </div>
+            <h3 class="service-card__title" data-i18n="services.s2Title">Ritorno allo sport</h3>
+            <p class="service-card__desc" data-i18n="services.s2Desc">
+              Dal recupero di un infortunio alla ripresa dei carichi di allenamento. Lavoriamo sul gesto specifico del tuo sport — amatoriale o agonistico — per tornare con continuità e criterio.
+            </p>
+            <div class="service-card__example">
+              <strong data-i18n="services.exLabel">Esempio</strong>
+              <span data-i18n="services.s2Ex">Corsa, ciclismo, sci, tennis, tendinopatie e cambi di direzione.</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-card__top">
+              <div class="service-card__icon-box">
+                <img class="service-card__icon" src="assets/icons/icon-post-operatorio.jpg" alt="" width="64" height="64">
+              </div>
+              <span class="service-card__index">03</span>
+            </div>
+            <h3 class="service-card__title" data-i18n="services.s3Title">Dopo un intervento</h3>
+            <p class="service-card__desc" data-i18n="services.s3Desc">
+              Un recupero strutturato passo dopo passo nel rispetto dei tempi biologici e delle indicazioni ortopediche, guidandoti dalle prime settimane fino al ritorno alle attività importanti per te.
+            </p>
+            <div class="service-card__example">
+              <strong data-i18n="services.exLabel">Esempio</strong>
+              <span data-i18n="services.s3Ex">Ricostruzione del crociato, interventi a spalla o ginocchio, protesi.</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-card__top">
+              <div class="service-card__icon-box">
+                <img class="service-card__icon" src="assets/icons/icon-valutazione.jpg" alt="" width="64" height="64">
+              </div>
+              <span class="service-card__index">04</span>
+            </div>
+            <h3 class="service-card__title" data-i18n="services.s4Title">Valutazione funzionale</h3>
+            <p class="service-card__desc" data-i18n="services.s4Desc">
+              Quando utile al tuo percorso, integriamo l'ascolto clinico con misurazioni oggettive di forza, equilibrio e controllo motorio, così da confrontare in modo chiaro l'evoluzione nel tempo.
+            </p>
+            <div class="service-card__example">
+              <strong data-i18n="services.exLabel">Esempio</strong>
+              <span data-i18n="services.s4Ex">Test di forza, Y-Balance e monitoraggio dei progressi nel recupero.</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="clinical-honesty reveal">
+          <p class="clinical-honesty__text" data-i18n-html="services.honesty">
+            <strong>Chiarezza prima di tutto:</strong> la competenza comprende anche riconoscere i propri limiti. Se dopo la valutazione ritengo che il tuo caso richieda un altro specialista, te lo dico apertamente e ti aiuto a orientarti.
+          </p>
+          <a class="clinical-honesty__link" href="#contatto" data-i18n="services.honestyCta">Hai dubbi sul tuo caso? Scrivimi →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         04 · LA PRIMA VISITA — 3 Step sincronizzati con le 3 barre del logo F
+         ==================================================================== -->
+    <section class="visit section-rule" id="prima-visita" aria-labelledby="visit-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-header__main">
+            <span class="eyebrow"><span class="slant-mark" aria-hidden="true"></span><span data-i18n="visit.eyebrow">03 · La prima visita</span></span>
+            <h2 class="section-title" id="visit-heading" data-i18n="visit.heading">Cosa aspettarti dal primo incontro.</h2>
+          </div>
+          <div class="section-header__aside">
+            <p class="section-lead" data-i18n="visit.lead">
+              Non devi arrivare con una diagnosi pronta né con un obiettivo già perfetto: chiarirlo insieme è la prima parte del lavoro.
+            </p>
+          </div>
+        </div>
+
+        <div class="visit-layout">
+          <!-- Scultura interattiva delle 3 barre del logo F -->
+          <div class="visit-diagram reveal">
+            <span class="eyebrow" data-i18n="visit.diagramLabel">Progressione dell'incontro</span>
+
+            <div class="visit-f-sculpture" role="group" aria-label="Fasi della prima visita">
+              <button type="button" class="visit-f-bar is-active" data-step="0" aria-pressed="true">
+                <span data-i18n="visit.bar0">01 · Ascolto e storia</span>
+              </button>
+              <button type="button" class="visit-f-bar" data-step="1" aria-pressed="false">
+                <span data-i18n="visit.bar1">02 · Valutazione</span>
+              </button>
+              <button type="button" class="visit-f-bar" data-step="2" aria-pressed="false">
+                <span data-i18n="visit.bar2">03 · Piano condiviso</span>
+              </button>
+            </div>
+
+            <div class="visit-detail-box" aria-live="polite">
+              <span class="visit-detail-box__label" id="visit-box-k">Fase 01 / 03</span>
+              <h3 class="visit-detail-box__title" id="visit-box-title">Ci prendiamo tempo per capire.</h3>
+              <p class="visit-detail-box__text" id="visit-box-text">
+                Parliamo di cosa stai vivendo, di quanto il dolore incide sulla tua settimana e delle attività che desideri ritrovare. È il momento per fare tutte le domande che hai.
+              </p>
+            </div>
+          </div>
+
+          <!-- Lista dei 3 passaggi + dettagli pratici -->
+          <div class="visit-steps reveal">
+            <button type="button" class="visit-step-btn" data-step="0" aria-current="step">
+              <span class="visit-step-btn__num">01</span>
+              <div>
+                <h3 class="visit-step-btn__title" data-i18n="visit.s0Title">Mi racconti cosa succede</h3>
+                <p class="visit-step-btn__desc" data-i18n="visit.s0Desc">
+                  Ascoltiamo la tua storia: da quanto tempo avverti il problema, cosa lo peggiora, cosa invece funziona già e quali gesti o sport vorresti tornare a fare.
+                </p>
+              </div>
+              <span class="visit-step-btn__pill" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="visit-step-btn" data-step="1">
+              <span class="visit-step-btn__num">02</span>
+              <div>
+                <h3 class="visit-step-btn__title" data-i18n="visit.s1Title">Osserviamo come ti muovi</h3>
+                <p class="visit-step-btn__desc" data-i18n="visit.s1Desc">
+                  Scelgo prove e movimenti mirati su ciò che mi hai raccontato. Ti spiego sempre perché propongo un test, cosa sto osservando e cosa resta ancora da chiarire.
+                </p>
+              </div>
+              <span class="visit-step-btn__pill" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="visit-step-btn" data-step="2">
+              <span class="visit-step-btn__num">03</span>
+              <div>
+                <h3 class="visit-step-btn__title" data-i18n="visit.s2Title">Decidiamo insieme i primi passi</h3>
+                <p class="visit-step-btn__desc" data-i18n="visit.s2Desc">
+                  Condivido le possibilità di lavoro e concordiamo un primo obiettivo realistico nella tua settimana, inclusi gli strumenti pratici da provare tra una seduta e l'altra.
+                </p>
+              </div>
+              <span class="visit-step-btn__pill" aria-hidden="true"></span>
+            </button>
+
+            <div class="visit-practical" aria-label="Informazioni pratiche">
+              <div class="practical-chip">
+                <span class="practical-chip__k" data-i18n="visit.p1k">Abbigliamento</span>
+                <span class="practical-chip__v" data-i18n="visit.p1v">Comodo per muoverti liberamente</span>
+              </div>
+              <div class="practical-chip">
+                <span class="practical-chip__k" data-i18n="visit.p2k">Documenti</span>
+                <span class="practical-chip__v" data-i18n="visit.p2v">Eventuali referti utili, se li hai</span>
+              </div>
+              <div class="practical-chip">
+                <span class="practical-chip__k" data-i18n="visit.p3k">Durata &amp; Sede</span>
+                <span class="practical-chip__v" data-i18n="visit.p3v">Dettagli confermati al contatto</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         05 · CHI SONO — Unica fascia Navy Clinico per ritmo e autorevolezza
+         ==================================================================== -->
+    <section class="about" id="chi-sono" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about__manifesto reveal">
+            <span class="eyebrow eyebrow--dark"><span class="slant-mark" aria-hidden="true"></span><span data-i18n="about.eyebrow">04 · Chi sono</span></span>
+            <h2 class="manifesto-quote" id="about-heading" data-i18n-html="about.manifesto">
+              <span>Tu sai cosa senti.</span>
+              <span>Io ti spiego cosa vedo.</span>
+              <span class="accent-line">Insieme scegliamo da dove partire.</span>
+            </h2>
+          </div>
+
+          <div class="about__details reveal">
+            <p class="about__bio" data-i18n-html="about.bio1">
+              Sono <strong>Filippo Bongioanni</strong>, fisioterapista. Credo in una fisioterapia in cui la persona non subisce passivamente un trattamento, ma comprende cosa sta accadendo al proprio corpo e partecipa alle scelte del percorso.
+            </p>
+            <p class="about__bio" data-i18n-html="about.bio2">
+              Il risultato a cui tengo di più è ciò che resta <strong>dopo l'ultima seduta</strong>: strumenti concreti per gestire i carichi, riconoscere i segnali del corpo e tornare con autonomia alle attività che ami.
+            </p>
+
+            <div class="credentials-row">
+              <div class="cred-box">
+                <span class="cred-box__label" data-i18n="about.c1Label">Formazione</span>
+                <span class="cred-box__val" data-i18n="about.c1Val">Fisioterapia · Univ. degli Studi di Genova</span>
+              </div>
+              <div class="cred-box">
+                <span class="cred-box__label" data-i18n="about.c2Label">Lingue delle visite</span>
+                <span class="cred-box__val" data-i18n="about.c2Val">Italiano · English (expat friendly)</span>
+              </div>
+            </div>
+
+            <div>
+              <span class="sports-strip__label" data-i18n="about.sportsLabel">Il movimento nella mia vita</span>
+              <div class="sports-pills">
+                <span class="sport-pill" data-i18n="about.sp1">Bici da strada</span>
+                <span class="sport-pill" data-i18n="about.sp2">Sci &amp; Sci alpinismo</span>
+                <span class="sport-pill" data-i18n="about.sp3">Tennis</span>
+                <span class="sport-pill" data-i18n="about.sp4">Corsa</span>
+                <span class="sport-pill" data-i18n="about.sp5">Beach volley</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         06 · CONTATTO + MAPPA DEL CORPO FACOLTATIVA (Calma e precisione)
+         ==================================================================== -->
+    <section class="contact section-rule" id="contatto" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact__info reveal">
+            <div>
+              <span class="eyebrow"><span class="slant-mark" aria-hidden="true"></span><span data-i18n="contact.eyebrow">05 · Contatto</span></span>
+              <h2 class="contact__title" id="contact-heading" data-i18n="contact.heading">Scrivimi per informazioni o per fissare una visita.</h2>
+            </div>
+
+            <p class="contact__lead" data-i18n="contact.lead">
+              Puoi scrivermi direttamente su WhatsApp in italiano o in inglese. Se ti fa piacere anticiparmi dove senti fastidio o cosa vorresti tornare a fare, puoi usare la scheda qui accanto — è del tutto facoltativa.
+            </p>
+
+            <div class="contact-direct-card">
+              <a class="btn btn--accent" id="whatsapp-direct" href="https://wa.me/393273240160" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>WhatsApp · +39 327 324 0160</span>
+              </a>
+
+              <p class="contact-direct-card__note" data-i18n="contact.waNote">
+                Canale dedicato a informazioni pratiche e richiesta appuntamenti. Le valutazioni cliniche avvengono sempre in visita.
+              </p>
+
+              <div class="studio-meta">
+                <div class="studio-meta__row">
+                  <span class="studio-meta__k" data-i18n="contact.m1k">Modalità</span>
+                  <span class="studio-meta__v" data-i18n="contact.m1v">In studio, su appuntamento</span>
+                </div>
+                <div class="studio-meta__row">
+                  <span class="studio-meta__k" data-i18n="contact.m2k">Lingue</span>
+                  <span class="studio-meta__v">Italiano · English</span>
+                </div>
+                <div class="studio-meta__row">
+                  <span class="studio-meta__k" data-i18n="contact.m3k">Sede</span>
+                  <span class="studio-meta__v" data-i18n="contact.m3v">Da confermare con Filippo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Composer interattivo + Mappa del corpo elegante e facoltativa -->
+          <div class="contact__composer reveal">
+            <div class="composer-head">
+              <h3 class="composer-head__title" data-i18n="contact.composerTitle">Prepara il messaggio</h3>
+              <div class="segmented" role="group" aria-label="Motivo del contatto">
+                <button type="button" class="segmented__btn" data-intent="appointment" aria-pressed="true" data-i18n="contact.intentVisit">Prima visita</button>
+                <button type="button" class="segmented__btn" data-intent="info" aria-pressed="false" data-i18n="contact.intentInfo">Informazioni</button>
+              </div>
+            </div>
+
+            <button type="button" class="bodymap-toggle" id="bodymap-toggle" aria-expanded="false" aria-controls="bodymap-drawer">
+              <span class="bodymap-toggle__left">
+                <span class="bodymap-toggle__title" data-i18n="contact.mapToggle">Vuoi indicare dove senti fastidio?</span>
+                <span class="bodymap-toggle__sub" id="bodymap-summary" data-i18n="contact.mapSub">Facoltativo · Seleziona una o più zone</span>
+              </span>
+              <span class="bodymap-toggle__icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>
+              </span>
+            </button>
+
+            <div class="bodymap-drawer" id="bodymap-drawer" hidden>
+              <div class="bodymap-figure">
+                <!-- Minimalist Swiss anatomical silhouette aligned with Nano Banana art direction -->
+                <svg class="bodymap-svg" viewBox="0 0 180 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schema corpo selezionabile">
+                  <!-- Subtle mineral reference axis -->
+                  <line x1="90" y1="12" x2="90" y2="328" stroke="#E2E5E8" stroke-width="1" stroke-dasharray="3 3"/>
+                  <rect x="64" y="56" width="52" height="106" rx="14" fill="#EFEFEA"/>
+                  <!-- Minimal monoline body silhouette -->
+                  <circle cx="90" cy="34" r="16" stroke="#121E2B" stroke-width="2"/>
+                  <path d="M83 50v8M97 50v8" stroke="#121E2B" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M62 64c8-6 48-6 56 0l8 66c1 8-5 12-10 12h-2l-5-46v72l10 144c.5 6-4 10-9 10s-9-4-9-10l-7-108h-8l-7 108c0 6-4 10-9 10s-9.5-4-9-10l10-144v-72l-5 46h-2c-5 0-11-4-10-12l8-66Z" stroke="#121E2B" stroke-width="2" stroke-linejoin="round"/>
+                  <!-- Interactive Hotspots -->
+                  <g class="body-hotspot" tabindex="0" role="button" data-zone="collo" aria-pressed="false" aria-label="Collo">
+                    <circle class="ring" cx="90" cy="54" r="10"/><circle class="core" cx="90" cy="54" r="4.5"/>
+                  </g>
+                  <g class="body-hotspot" tabindex="0" role="button" data-zone="spalla" aria-pressed="false" aria-label="Spalla">
+                    <circle class="ring" cx="62" cy="70" r="11"/><circle class="core" cx="62" cy="70" r="4.5"/>
+                  </g>
+                  <g class="body-hotspot" tabindex="0" role="button" data-zone="schiena" aria-pressed="false" aria-label="Schiena / Lombare">
+                    <circle class="ring" cx="90" cy="112" r="12"/><circle class="core" cx="90" cy="112" r="5"/>
+                  </g>
+                  <g class="body-hotspot" tabindex="0" role="button" data-zone="braccio" aria-pressed="false" aria-label="Braccio / Polso">
+                    <circle class="ring" cx="122" cy="122" r="10"/><circle class="core" cx="122" cy="122" r="4.5"/>
+                  </g>
+                  <g class="body-hotspot" tabindex="0" role="button" data-zone="anca" aria-pressed="false" aria-label="Anca / Bacino">
+                    <circle class="ring" cx="73" cy="162" r="11"/><circle class="core" cx="73" cy="162" r="4.5"/>
+                  </g>
+                  <g class="body-hotspot" tabindex="0" role="button" data-zone="ginocchio" aria-pressed="false" aria-label="Ginocchio">
+                    <circle class="ring" cx="72" cy="238" r="12"/><circle class="core" cx="72" cy="238" r="5"/>
+                  </g>
+                  <g class="body-hotspot" tabindex="0" role="button" data-zone="caviglia" aria-pressed="false" aria-label="Caviglia / Piede">
+                    <circle class="ring" cx="110" cy="306" r="11"/><circle class="core" cx="110" cy="306" r="4.5"/>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="bodymap-controls">
+                <div>
+                  <span class="bodymap-controls__label" data-i18n="contact.zonesLabel">Zone selezionate</span>
+                  <div class="zone-pills" id="zone-pills" style="margin-top:8px">
+                    <button type="button" class="zone-pill" data-zone="collo" aria-pressed="false" data-i18n="zones.collo">Collo</button>
+                    <button type="button" class="zone-pill" data-zone="spalla" aria-pressed="false" data-i18n="zones.spalla">Spalla</button>
+                    <button type="button" class="zone-pill" data-zone="schiena" aria-pressed="false" data-i18n="zones.schiena">Schiena</button>
+                    <button type="button" class="zone-pill" data-zone="braccio" aria-pressed="false" data-i18n="zones.braccio">Braccio / Polso</button>
+                    <button type="button" class="zone-pill" data-zone="anca" aria-pressed="false" data-i18n="zones.anca">Anca / Bacino</button>
+                    <button type="button" class="zone-pill" data-zone="ginocchio" aria-pressed="false" data-i18n="zones.ginocchio">Ginocchio</button>
+                    <button type="button" class="zone-pill" data-zone="caviglia" aria-pressed="false" data-i18n="zones.caviglia">Caviglia / Piede</button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="bodymap-controls__label" data-i18n="contact.sideLabel">Lato (facoltativo)</span>
+                  <div class="side-row" style="margin-top:8px">
+                    <button type="button" class="side-btn" data-side="dx" aria-pressed="false" data-i18n="sides.dx">Destro</button>
+                    <button type="button" class="side-btn" data-side="sx" aria-pressed="false" data-i18n="sides.sx">Sinistro</button>
+                    <button type="button" class="side-btn" data-side="both" aria-pressed="false" data-i18n="sides.both">Entrambi</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="activity-note" data-i18n="contact.noteLabel">C'è un'attività che vorresti tornare a fare? (facoltativo)</label>
+              <textarea class="field-textarea" id="activity-note" maxlength="320" placeholder="Es. tornare a correre 10 km, fare le scale senza dolore, chiedere disponibilità e costi…"></textarea>
+            </div>
+
+            <div class="preview-box" aria-live="polite">
+              <span class="preview-box__k" data-i18n="contact.previewLabel">Anteprima del messaggio</span>
+              <div id="message-preview"></div>
+            </div>
+
+            <div class="composer-actions">
+              <a class="btn btn--primary" id="send-whatsapp" href="https://wa.me/393273240160" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="contact.sendWa">Apri su WhatsApp con questo testo</span>
+                <svg class="arrow-right" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+              </a>
+              <button type="button" class="btn btn--ghost" id="copy-message" data-i18n="contact.copyBtn">Copia testo</button>
+            </div>
+            <div class="copy-feedback" id="copy-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <a href="#inizio" aria-label="Filippo Bongioanni">
+          <img class="footer-logo" src="assets/brand/esteso%20positivo.svg" alt="Filippo Bongioanni" width="160" height="39">
+        </a>
+        <span class="footer-note" data-i18n="footer.note">Proposta Redesign v2 · Contenuti clinici e sede da validare con Filippo</span>
+        <a class="footer-top" href="#inizio"><span data-i18n="footer.top">Torna su</span> ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

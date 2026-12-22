@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Esplorazione Stili Illustrazioni — Filippo Bongioanni</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/pitto%20positivo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <style>
+    @font-face {
+      font-family: 'Opening Hours Sans';
+      src: url('../assets/fonts/OpeningHoursSans-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      display: flex;
+      justify-content: center;
+    }
+    .bg-grid__inner {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: var(--gutter);
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      border-inline: 1px solid var(--grid-line);
+    }
+    .bg-grid__col { border-right: 1px solid var(--grid-line); }
+    .bg-grid__col:last-child { border-right: 0; }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: calc(var(--container-max) + var(--gutter) * 2);
+      margin: 0 auto;
+      padding: 40px var(--gutter) 80px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line-subtle);
+      margin-bottom: 36px;
+    }
+    .topbar img { height: 28px; width: auto; display: block; }
+    .topbar__controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .surface-switch {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 3px;
+    }
+    .surface-switch button {
+      border: 0;
+      background: transparent;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .surface-switch button[aria-pressed="true"] {
+      background: var(--ink-primary);
+      color: var(--bg-surface);
+    }
+    .back-link {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      text-decoration: none;
+      padding: 8px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+    }
+    .back-link:hover { border-color: var(--ink-primary); }
+
+    .intro {
+      max-width: 68ch;
+      margin-bottom: 40px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .slant {
+      width: 16px;
+      height: 5px;
+      border-radius: 2px;
+      background: var(--accent);
+      transform: skewX(var(--logo-angle));
+    }
+    h1 {
+      margin: 12px 0 12px;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 3.1rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+    }
+    .intro p {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 1.02rem;
+    }
+    .intro code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      background: var(--bg-subtle);
+      padding: 2px 7px;
+      border-radius: 5px;
+      color: var(--ink-primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      border-bottom: 1px solid var(--line-subtle);
+      background: #ffffff;
+      transition: background-color 260ms ease;
+    }
+    body[data-surface="canvas"] .stage { background: var(--bg-canvas); }
+    body[data-surface="subtle"] .stage { background: var(--bg-subtle); }
+
+    .stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      display: none;
+    }
+    .stage.has-img img { display: block; }
+    .stage.has-img .empty { display: none; }
+
+    .empty {
+      text-align: center;
+      padding: 24px;
+      border: 1.5px dashed var(--line-strong);
+      border-radius: var(--radius-md);
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--ink-muted);
+    }
+    .empty strong {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink-primary);
+      background: var(--bg-subtle);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .empty span { font-size: 0.85rem; max-width: 30ch; }
+
+    .card__body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .card__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card__code {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+    .card__title {
+      margin: 4px 0 0;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .card__meta {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+    .mix-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mix-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--line-subtle);
+      color: var(--ink-secondary);
+    }
+    .card__actions {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .copy-btn {
+      border: 1px solid var(--line-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      padding: 9px 14px;
+      border-radius: var(--radius-xs);
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+    .copy-btn:hover {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: var(--bg-surface);
+    }
+    .status {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+    .status.ok { color: var(--accent-text); font-weight: 600; }
+
+    /* Sezione bonus ritratto */
+    .bonus {
+      margin-top: 32px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: var(--card-shadow);
+    }
+    .bonus .stage {
+      aspect-ratio: 2 / 3;
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-md);
+      padding: 0;
+      overflow: hidden;
+    }
+    .bonus .stage img {
+      object-fit: cover;
+      mix-blend-mode: normal;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .bonus { grid-template-columns: 1fr; }
+      .bonus .stage { max-width: 240px; }
+    }
+  </style>
+</head>
+<body data-surface="white">
+  <div class="bg-grid" aria-hidden="true">
+    <div class="bg-grid__inner">
+      <div class="bg-grid__col"></div><div class="bg-grid__col"></div><div class="bg-grid__col"></div><div class="bg-grid__col"></div>
+      <div class="bg-grid__col"></div><div class="bg-grid__col"></div><div class="bg-grid__col"></div><div class="bg-grid__col"></div>
+      <div class="bg-grid__col"></div><div class="bg-grid__col"></div><div class="bg-grid__col"></div><div class="bg-grid__col"></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <img src="../assets/brand/esteso%20positivo.svg" alt="Filippo Bongioanni">
+      <div class="topbar__controls">
+        <div class="surface-switch" role="group" aria-label="Sfondo anteprima">
+          <button type="button" data-surf="white" aria-pressed="true">Card #FFF</button>
+          <button type="button" data-surf="canvas" aria-pressed="false">Canvas #F6F6F3</button>
+          <button type="button" data-surf="subtle" aria-pressed="false">Stone #ECECE7</button>
+        </div>
+        <a class="back-link" href="../index.html">← Torna alla Home</a>
+      </div>
+    </header>
+
+    <section class="intro">
+      <span class="eyebrow"><span class="slant"></span> Art Direction · Nano Banana 3</span>
+      <h1>Confronto 4 stili illustrativi</h1>
+      <p>
+        Copia ciascun prompt nell'app di Gemini, salva le immagini in <code>esplorazione-illustrazioni/immagini/</code> (come <code>.png</code>, <code>.jpg</code> o <code>.webp</code>) e ricarica questa pagina per confrontarli dal vivo sulla griglia del sito.
+      </p>
+    </section>
+
+    <section class="grid" id="cards"></section>
+
+    <section class="bonus" id="bonus-card"></section>
+  </div>
+
+  <script>
+    const VARIANTS = [
+      {
+        id: 'stile-a',
+        code: 'Stile A',
+        title: 'Matita Grafite + Geometria Architettonica',
+        desc: 'Figura umana calda disegnata a mano a matita/carboncino su carta ruvida + bici, salita e archi in vettori puliti navy e arancione.',
+        tags: ['Handmade: matita grafite', 'Geometrico: telaio & archi 22°'],
+        prompt: `Contemporary editorial illustration for a refined modern physiotherapy studio, depicting a road cyclist riding smoothly uphill with natural athletic flow and warmth.
+Creative mix-up combining handmade organic warmth with crisp architectural geometry:
+- Handmade element: the human cyclist figure is hand-drawn in warm dark graphite and charcoal pencil with expressive, welcoming organic sketch strokes, delicate shading, and subtle warm paper grain texture.
+- Geometric element: the minimalist road bicycle frame, rising slope plane, and kinetic forward motion arcs are rendered in ultra-clean flat geometric shapes and crisp architectural lines, subtly echoing a 22-degree dynamic slant.
+Color palette: deep clinical navy-charcoal (#121E2B), warm sand and soft mineral stone (#E8E4DC), and warm vibrant signature orange (#FF8500) used thoughtfully for the kinetic motion arc and subtle geometric accents.
+Composition: landscape 4:3 aspect ratio, centered with generous pure solid flat white (#FFFFFF) margins all around so it integrates seamlessly on a clean web layout. Warm, approachable, dynamic, trustworthy, editorial quality (Monocle / modern Swiss-Italian studio vibe). No text, no letters, no numbers, no borders, no frames.`
+      },
+      {
+        id: 'stile-b',
+        code: 'Stile B',
+        title: 'Gouache Materico + Linee Tecniche',
+        desc: 'Pennellate calde e morbide a gouache/acquerello su carta cotone + sottilissime linee biomeccaniche e ruote in geometria precisa.',
+        tags: ['Handmade: gouache & carta', 'Geometrico: linee tecniche'],
+        prompt: `Contemporary editorial illustration for a high-end modern physiotherapy studio, depicting a road cyclist climbing uphill with energy, balance, and human warmth.
+Creative mix-up combining tactile painterly illustration with crisp technical geometry:
+- Handmade element: warm, inviting textured gouache and dry-brush watercolor shapes on fine cotton paper grain, featuring soft organic brushwork in warm terracotta-orange (#FF8500 softened with warm highlights), muted slate-navy (#1B2E42), and warm cream-sand (#EAE5DC).
+- Geometric element: overlaid with razor-sharp, delicate architectural monoline geometric trajectories, clean circular wheel geometry, subtle measurement ticks, and a crisp kinetic directional arc in deep navy (#121E2B).
+Composition: landscape 4:3 aspect ratio, generous pure solid flat white (#FFFFFF) background around the artwork, open breathing room, zero heavy boxes. Feels warm, welcoming, dynamic, human yet clinically trustworthy (like a curated European design magazine). No text, no letters, no numbers, no borders, no frames.`
+      },
+      {
+        id: 'stile-c',
+        code: 'Stile C',
+        title: 'Stampa Risograph Artigianale + Diagonali Dinamiche',
+        desc: 'Grana calda da stampa risograph con leggere sovrastampe organiche + silhouette geometriche e diagonali dinamiche a 22°.',
+        tags: ['Handmade: grana risograph', 'Geometrico: piani 22°'],
+        prompt: `Contemporary editorial illustration for a modern design-forward physiotherapy studio, depicting a road cyclist accelerating uphill with fluid momentum and joy.
+Creative mix-up combining handmade tactile printmaking with bold geometric dynamism:
+- Handmade element: authentic warm risograph / artisanal screenprint texture with subtle organic ink grain, gentle misregistration charm, and soft hand-printed edge warmth.
+- Geometric element: structured, dynamic composition built from clean geometric silhouettes, crisp rising 22-degree diagonal planes, and sleek circular motion curves conveying forward rhythm and athletic energy.
+Color palette: rich deep navy ink (#121E2B), warm vibrant orange ink (#FF8500), and warm light ochre-sand (#EDE6DA) overprinting cleanly in small accents.
+Composition: landscape 4:3 aspect ratio, floating cleanly with generous empty pure flat white (#FFFFFF) margins all around. Warm, energetic, refined, modern European graphic art — never cartoonish, never cluttered. No text, no letters, no numbers, no borders, no frames.`
+      },
+      {
+        id: 'stile-d',
+        code: 'Stile D',
+        title: 'Collage Materico (Cut-Paper) + Inchiostro Libero',
+        desc: 'Forme calde di carta ritagliata a mano + pennellate fluide di inchiostro, bilanciate da geometria pulita di bici e traiettorie.',
+        tags: ['Handmade: cut-paper & inchiostro', 'Geometrico: struttura pulita'],
+        prompt: `Contemporary editorial illustration for a refined modern physiotherapy studio, depicting a road cyclist riding uphill with graceful posture and forward momentum.
+Creative mix-up combining tactile handmade paper collage with fluid ink and clean geometry:
+- Handmade element: warm hand-cut matte paper collage shapes (subtle uncoated paper fiber texture and whisper-soft natural flat layering) paired with spontaneous, expressive freehand ink brush strokes tracing the movement of the rider and wind.
+- Geometric element: crisp minimalist geometric bicycle frame, clean wheels, and a sleek angled kinetic arc structuring the composition with architectural clarity.
+Color palette: deep navy (#121E2B), warm matte stone-beige (#EAE5DC), muted warm slate (#6E7F91), and a lively warm orange (#FF8500) focal paper shape and motion stroke.
+Composition: landscape 4:3 aspect ratio, cleanly isolated on a pure solid flat white (#FFFFFF) background with ample breathing room. Warm, welcoming, tactile, contemporary, and unmistakably high-craft. No text, no letters, no numbers, no borders, no frames.`
+      }
+    ];
+
+    const BONUS = {
+      id: 'filippo-ricamato',
+      code: 'Bonus · Hero',
+      title: 'Ritratto Filippo con logo bianco ricamato',
+      desc: 'Allega su Gemini la foto assets/photos/filippo.webp insieme a questo prompt e salva il risultato come immagini/filippo-ricamato.png (o .jpg / .webp).',
+      prompt: `Edit the attached studio portrait photograph.
+Keep EVERYTHING in the photograph 100% identical and untouched: the exact same person, face, expression, hair, skin tone, crossed arms, wristwatch, dark navy piqué polo shirt fabric, folds, studio lighting, composition, vertical 2:3 framing, and clean light grey studio background.
+ONLY refine the small white "F" logo (three stepped slanted rounded horizontal bars) on the left chest of his dark navy polo shirt: transform the flat white print into a hyper-realistic, crisp WHITE EMBROIDERED logo in the exact same position, exact same size, and exact same 3-bar slanted "F" geometry.
+Embroidery details:
+- Realistic dense white satin-stitch embroidery thread sheen with fine diagonal stitch ridges.
+- Subtle natural 3D thread thickness casting a whisper-soft micro-shadow onto the dark navy piqué polo weave underneath.
+- Subtle natural fabric tension and curvature following the contour of his chest and polo weave, matching the soft directional studio light of the original photograph.
+Do not alter his face, body, polo color, or studio background in any way.`
+    };
+
+    const EXTS = ['png', 'jpg', 'jpeg', 'webp'];
+
+    function tryLoadImage(imgEl, stageEl, statusEl, baseName, idx = 0) {
+      if (idx >= EXTS.length) {
+        statusEl.textContent = 'In attesa immagine';
+        return;
+      }
+      const probe = new Image();
+      const url = `immagini/${baseName}.${EXTS[idx]}`;
+      probe.onload = () => {
+        imgEl.src = url;
+        stageEl.classList.add('has-img');
+        statusEl.textContent = `Caricata: ${baseName}.${EXTS[idx]}`;
+        statusEl.classList.add('ok');
+      };
+      probe.onerror = () => tryLoadImage(imgEl, stageEl, statusEl, baseName, idx + 1);
+      probe.src = url;
+    }
+
+    function wireCopy(btn, text) {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(text);
+          const orig = btn.textContent;
+          btn.textContent = 'Prompt copiato ✓';
+          setTimeout(() => { btn.textContent = orig; }, 2200);
+        } catch {
+          window.prompt('Copia il prompt:', text);
+        }
+      });
+    }
+
+    const grid = document.getElementById('cards');
+    VARIANTS.forEach(v => {
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="stage">
+          <img alt="${v.title}">
+          <div class="empty">
+            <strong>immagini/${v.id}.png</strong>
+            <span>Incolla qui l'immagine da Gemini (.png, .jpg o .webp) e ricarica la pagina.</span>
+          </div>
+        </div>
+        <div class="card__body">
+          <div class="card__head">
+            <div>
+              <span class="card__code">${v.code}</span>
+              <h2 class="card__title">${v.title}</h2>
+            </div>
+          </div>
+          <p class="card__meta">${v.desc}</p>
+          <div class="mix-tags">${v.tags.map(t => `<span class="mix-tag">${t}</span>`).join('')}</div>
+          <div class="card__actions">
+            <button type="button" class="copy-btn">Copia prompt</button>
+            <span class="status">Verifica file…</span>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+      wireCopy(card.querySelector('.copy-btn'), v.prompt);
+      tryLoadImage(card.querySelector('img'), card.querySelector('.stage'), card.querySelector('.status'), v.id);
+    });
+
+    const bonus = document.getElementById('bonus-card');
+    bonus.innerHTML = `
+      <div class="stage">
+        <img alt="${BONUS.title}">
+        <div class="empty">
+          <strong>immagini/${BONUS.id}.png</strong>
+          <span>Salva qui il ritratto con logo ricamato</span>
+        </div>
+      </div>
+      <div class="card__body" style="padding:0">
+        <span class="card__code">${BONUS.code}</span>
+        <h2 class="card__title">${BONUS.title}</h2>
+        <p class="card__meta">${BONUS.desc}</p>
+        <div class="card__actions">
+          <button type="button" class="copy-btn">Copia prompt ritratto</button>
+          <span class="status">Verifica file…</span>
+        </div>
+      </div>
+    `;
+    wireCopy(bonus.querySelector('.copy-btn'), BONUS.prompt);
+    tryLoadImage(bonus.querySelector('img'), bonus.querySelector('.stage'), bonus.querySelector('.status'), BONUS.id);
+
+    document.querySelectorAll('[data-surf]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.body.dataset.surface = btn.dataset.surf;
+        document.querySelectorAll('[data-surf]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      });
+    });
+  </script>
+</body>
+</html>
